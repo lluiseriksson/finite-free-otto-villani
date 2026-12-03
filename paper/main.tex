@@ -1,0 +1,657 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black,
+  pdftitle={Finite Free Otto-Villani Theory Across Classical Weyl Chambers},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\Lag}{\mathrm{Lag}}
+\newcommand{\Jac}{\mathrm{Jac}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Hess}{\nabla^2}
+
+\title{\textbf{Finite Free Otto--Villani Theory: Exact Transport-Entropy,\\Log-Sobolev, HWI, and Vieta--Sturm--Liouville Spectral Curvature\\Inequalities Across Classical Weyl Chambers}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In infinite-dimensional free probability ($d \to \infty$), Biane--Voiculescu and Ledoux--Popescu established free analogues of the classical Otto--Villani quartet---the Talagrand ($T_2$) transport-entropy, logarithmic Sobolev (LSI), and HWI inequalities---governing free entropy and Voiculescu's free Fisher information. While recent breakthroughs have developed finite-degree Stam and entropy-power inequalities for real-rooted and unitary polynomials under finite free convolutions ($\boxplus_d, \boxtimes_d, \star_d$), an exact, non-asymptotic \emph{finite free Otto--Villani theory} valid for every finite degree $d \ge 2$ across the classical orthogonal-polynomial ensembles remained missing.
+
+We construct a unified, non-asymptotic finite free Otto--Villani theory across all four classical root-system Weyl chambers: \textbf{Hermite} ($A_{d-1}$, additive convolution $\boxplus_d$), \textbf{Circular Unitary} ($\widetilde{A}_{d-1}$, unitary convolution $\star_d$), \textbf{Laguerre} ($B_d/C_d$, multiplicative convolution $\boxtimes_d$), and \textbf{Jacobi} ($BC_d$). First (\textbf{Theorem~\ref{thm:ov-quartet}}), by passing to canonical Weyl coordinates---Euclidean roots $x \in \W_d$ (Hermite $\He_d$), circular angles $\theta \in \A_d / \mathbf{1}$ (roots of unity $z^d - 1$), singular values $y_i = \sqrt{\lambda_i} \in \W_d^+$ (Laguerre $L_d^{(\alpha)}$, $\alpha \ge -1$), and angular cosines $\theta_i = \arccos(x_i) \in (0,\pi)_<^d$ (Jacobi $P_d^{(\alpha,\beta)}$, $\alpha,\beta \ge -1$)---we prove global $\kappa_{\mathrm{glob}}$-strong convexity of the finite-free free energy with exact constants
+\[
+\kappa_{\Herm} = \tfrac{1}{2}, \qquad
+\kappa_{\T} = \tfrac{d}{4}, \qquad
+\kappa_{\Lag} = 1, \qquad
+\kappa_{\Jac} = \tfrac{(\sqrt{\alpha+1}+\sqrt{\beta+1})^2}{4} + \tfrac{d-1}{2},
+\]
+yielding exact finite-degree Talagrand ($T_2$), Log-Sobolev, HWI, and exponential Wasserstein-$2$ / entropy / Fisher contraction inequalities for all $d \ge 2$. Second (\textbf{Theorem~\ref{thm:vsl-duality}}), we establish an exact \emph{Vieta--Sturm--Liouville Linearization Duality}: under the root-to-coefficient map $p_t(x) = \prod_{i=1}^d (x - \lambda_i(t))$, the nonlinear Calogero--Moser gradient flow $\dot{q} = -\nabla F(q)$ in each Weyl chamber conjugates identically to the classical linear Sturm--Liouville PDE, yielding exact closed-form equilibrium Hessian spectra $\Spec(\Hess F^\star)$ across all four families---in particular $\{k/2\}_{k=1}^d$ (Hermite), $\{k(d-k)/2\}_{k=0}^{d-1}$ (Circular), $\{2k\}_{k=1}^d$ (Laguerre, \emph{completely independent of $\alpha > -1$}), and $\{k(2d+\alpha+\beta+1-k)/2\}_{k=1}^d$ (Jacobi). Third (\textbf{Theorem~\ref{thm:sharpness}}), we prove a universal factor-of-$2$ curvature--spectral gap law ($\lambda_{\min}/\kappa_{\mathrm{glob}} \to 2$ in all four families, exact equality $2$ for all $d \ge 2$ in centered Hermite and Laguerre), together with global sharpness of $\kappa_{\Herm}$ and $\kappa_{\Lag}$ under radial dilation $R \to \infty$. Fourth (\textbf{Theorem~\ref{thm:phase-transition}}), we uncover an exact \emph{fixed-variance phase transition} at $d = 3$ vs.\ $d \ge 4$ for Hermite ($\kappa_{\mathrm{LSI}}^{\mathrm{var}}(3) = 3/2$ exactly via $\Delta(\phi) = 6\sqrt{3}\sin(3\phi)$, whereas $\kappa_{\mathrm{LSI}}^{\mathrm{var}}(4) < 3/2$ strictly via an exact rational witness), and prove strictly that $\kappa_{\mathrm{LSI}}(\T, 3) < (d-1)/2 = 1$ on the circular alcove.
+
+All core integer-ring algebraic reductions (25 theorems, \texttt{0~sorryAx}, \texttt{0~Classical.choice}, \texttt{0~ofReduceBool}) are verified in standalone zero-Mathlib Lean~4.36.0, paired with an AST-pure zero-float SymPy verifier certifying Vieta--Sturm--Liouville duality, equilibrium spectra, and rational Taylor witnesses.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Finite free probability, Otto--Villani inequalities, Talagrand inequality, logarithmic Sobolev inequality, HWI inequality, Weyl chambers, Calogero--Moser system, Sturm--Liouville operators, Hermite, Laguerre, Jacobi, unitary polynomials, Lean~4.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+In classical optimal transport and statistical mechanics, the \emph{Otto--Villani quartet}~\cite{OttoVillani2000,BakryEmery1985,Villani2009} links four fundamental geometric-analytic inequalities for a probability measure $\mu \propto e^{-V}$ with $\kappa$-convex potential ($\Hess V \succeq \kappa I$): the logarithmic Sobolev inequality (LSI), the Talagrand quadratic transport-entropy inequality ($T_2$), the interpolating HWI inequality, and exponential contraction of the Fokker--Planck gradient flow in Wasserstein-$2$ distance $W_2$. In Voiculescu's infinite-dimensional free probability ($d \to \infty$), Biane and Voiculescu~\cite{BianeVoiculescu2001} proved the free Talagrand inequality for the semicircle law, Ledoux and Popescu~\cite{LedouxPopescu2009} established free LSI and HWI inequalities via free entropy $\chi$ and free Fisher information $\Phi^*$, and Chafa\"i--Lehec~\cite{ChafaiLehec2020} studied singular Coulomb/log-gas Gibbs measures in Weyl chambers.
+
+Meanwhile, \emph{finite free probability}---founded by Marcus, Spielman, and Srivastava~\cite{MarcusSpielmanSrivastava2022,Marcus2021}---replaces infinite-dimensional operators with degree-$d$ polynomials equipped with finite free additive ($\boxplus_d$), multiplicative ($\boxtimes_d$), and unitary ($\star_d$) convolutions. In 2026, Garza-Vargas, Srivastava, and Stier~\cite{GarzaVargasSrivastavaStier2026} established the finite free de Bruijn identity, Stam inequality, and entropy-power inequality (EPI) for real-rooted polynomials under $\boxplus_d$, while~\cite{Eriksson2026FiniteFree} extended finite free information theory to unitary ($\star_d$) and multiplicative ($\boxtimes_d$) convolutions.
+
+\paragraph{The Missing Pillar: Non-Asymptotic Finite Free Transport-Entropy Theory.}
+Despite this rapid progress on convolution inequalities (Stam and EPI), no exact, non-asymptotic finite-degree counterpart of the Otto--Villani quartet---comparing an arbitrary degree-$d$ hyperbolic or unitary polynomial $p$ directly to its orthogonal-polynomial equilibrium ($\He_d$, $z^d - 1$, $L_d^{(\alpha)}$, or $P_d^{(\alpha,\beta)}$) via the optimal-transport Wasserstein-$2$ distance between root configurations, the finite-free relative free energy, and the finite-free relative Fisher information---has been established across the classical ensembles.
+
+\paragraph{Two Unifying Geometric Insights.}
+This paper resolves the problem completely for every finite degree $d \ge 2$ via two clean mechanisms:
+\begin{enumerate}
+\item \textbf{Canonical Weyl Coordinates Reveal Uniform Global Strong Convexity:} While the Laguerre log-gas on $\R_+^d$ and the Jacobi log-gas on $(-1,1)^d$ have non-uniform Euclidean curvature in eigenvalue coordinates $x_i$, transforming to \emph{singular-value coordinates} $y_i = \sqrt{x_i}$ (Laguerre, root system $B_d/C_d$) and \emph{angular cosine coordinates} $\theta_i = \arccos(x_i)$ (Jacobi, root system $BC_d$) makes the logarithmic Vandermonde repulsion split into pairs of convex root walls whose curvature sums by exact parallelogram identities to a \emph{strictly positive global lower bound $\kappa_{\mathrm{glob}}$} on the entire Weyl chamber---requiring no compactness cutoffs or support bounds! Even more strikingly, on the circular alcove $\A_d \subset \T^d/\mathbf{1}$ (roots of unity, root system $\widetilde{A}_{d-1}$), the circular interaction $-\log(2\sin\frac{\theta_i-\theta_j}{2})$ alone generates global curvature $\kappa_{\T} = d/4$ with \emph{zero external confining potential}.
+\item \textbf{Exact Vieta--Sturm--Liouville Linearization Duality:} Remarkably, the nonlinear Wasserstein gradient flow $\dot{q} = -\nabla F(q)$ in \emph{all four} canonical Weyl chambers is not merely an abstract convex optimization flow: under the Vieta map $p_t(x) = \prod_{i=1}^d (x - \lambda_i(t))$, it conjugates \emph{identically} to the classical linear second-order Sturm--Liouville PDE whose eigenfunctions are precisely the Hermite, monomial circular, Laguerre, and Jacobi polynomials! This linearizes the entire nonlinear Calogero--Moser dynamics in coefficient space, immediately proving exact global collision-free existence and yielding the exact closed-form equilibrium Hessian spectrum $\Spec(\Hess F^\star)$ for every $d \ge 2$ and every parameter $\alpha, \beta > -1$ in three lines.
+\end{enumerate}
+
+Table~\ref{tab:master-four} summarizes the unified structure established across Sections~\ref{sec:abstract-ov}--\ref{sec:phase}.
+
+\begin{table}[t]
+\centering
+\caption{Master unified structure of Finite Free Otto--Villani Theory across the four classical root-system ensembles (Theorems~\ref{thm:ov-quartet}--\ref{thm:sharpness}).}
+\label{tab:master-four}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllcc@{}}
+\toprule
+\textbf{Ensemble / Equilibrium} & \textbf{Root System} & \textbf{Canonical Weyl Coords} & \textbf{Global Curvature $\kappa_{\mathrm{glob}}$} & \textbf{Equilibrium Spectrum $\Spec(\Hess F^\star)$} & \textbf{$\lambda_{\min}/\kappa_{\mathrm{glob}}$} \\
+\midrule
+Hermite $\He_d$ ($\boxplus_d$) & $A_{d-1}$ & $x \in \W_d \subset \R^d$ & $\frac{1}{2}$ (general \& centered) & $\bigl\{\frac{k}{2} : k=1,\dots,d\bigr\}$ & $1$ (gen.), $2$ (cent.) \\
+Circular $z^d - 1$ ($\star_d$) & $\widetilde{A}_{d-1}$ & $\theta \in \A_d \subset \T^d/\mathbf{1}$ & $\frac{d}{4}$ & $\bigl\{\frac{k(d-k)}{2} : k=0,\dots,d-1\bigr\}$ & $\frac{2(d-1)}{d} \to 2$ \\
+Laguerre $L_d^{(\alpha)}$ ($\boxtimes_d$) & $B_d / C_d$ & $y_i = \sqrt{\lambda_i} \in \W_d^+$ ($\alpha \ge -1$) & $1$ & $\bigl\{2k : k=1,\dots,d\bigr\}$ ($\alpha$-indep.!) & $2$ (exact $\forall d, \alpha$) \\
+Jacobi $P_d^{(\alpha,\beta)}$ & $BC_d$ & $\theta_i = \arccos(x_i) \in (0,\pi)_<^d$ & $\frac{(\sqrt{\alpha+1}+\sqrt{\beta+1})^2}{4} + \frac{d-1}{2}$ & $\bigl\{\frac{k(2d+\alpha+\beta+1-k)}{2} : k=1,\dots,d\bigr\}$ & $\to 2$ ($d \to \infty$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Abstract Weyl-Chamber Otto--Villani Quartet}\label{sec:abstract-ov}
+
+We first record the exact finite-dimensional Otto--Villani quartet on an arbitrary open convex Weyl chamber $\Omega \subset \R^d$ (or its quotient $\Omega / \R\mathbf{1}$). Unlike probabilistic Bakry--\'Emery theory on probability measures, the finite-free free energy $F : \Omega \to \R$ is a deterministic $C^\infty$ function with logarithmic boundary blow-up $F(q) \to +\infty$ as $q \to \partial\Omega$, making the proofs completely elementary, non-asymptotic, and free of regularity subtleties.
+
+\begin{lemma}[Deterministic Finite-Free Otto--Villani Quartet]\label{lem:abstract-ov}
+Let $\Omega \subset \R^d$ be a nonempty open convex domain (or an affine subspace thereof, such as $\{\sum q_i = 0\}$), and let $F \in C^2(\Omega)$ be a strictly convex barrier satisfying $F(q) \to +\infty$ as $q \to \partial\Omega$ (or $\|q\| \to \infty$) with unique global minimizer $q^\star \in \Omega$ ($\nabla F(q^\star) = 0$). Suppose $F$ is globally $\kappa$-strongly convex on $\Omega$ for some $\kappa > 0$, i.e.\ $\Hess F(q) \succeq \kappa I$ for all $q \in \Omega$. Writing $\Delta F(q) := F(q) - F(q^\star)$, $W_2(q, q^\star) := \|q - q^\star\|_2$, and $I_{\mathrm{rel}}(q) := \|\nabla F(q)\|_2^2$, then for every $q \in \Omega$:
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Talagrand ($T_2$) transport-entropy inequality:}
+\begin{equation}\label{eq:abs-t2}
+\frac{\kappa}{2}\,W_2^2(q, q^\star) \;\le\; \Delta F(q),
+\end{equation}
+with equality if and only if $q = q^\star$.
+\item[\textup{(ii)}] \textbf{HWI inequality:}
+\begin{equation}\label{eq:abs-hwi}
+\Delta F(q) \;\le\; W_2(q, q^\star)\sqrt{I_{\mathrm{rel}}(q)} - \frac{\kappa}{2}\,W_2^2(q, q^\star).
+\end{equation}
+\item[\textup{(iii)}] \textbf{Logarithmic Sobolev (Polyak--\L ojasiewicz) inequality:}
+\begin{equation}\label{eq:abs-lsi}
+\Delta F(q) \;\le\; \frac{1}{2\kappa}\,I_{\mathrm{rel}}(q),
+\end{equation}
+with equality if and only if $q = q^\star$.
+\item[\textup{(iv)}] \textbf{Exponential contraction of the gradient flow $\dot{q}(t) = -\nabla F(q(t))$:} For any two initial configurations $q_0, \tilde{q}_0 \in \Omega$ and all $t \ge 0$, the gradient flow stays inside $\Omega$ globally and satisfies
+\begin{align}
+W_2\bigl(q(t), \tilde{q}(t)\bigr) &\;\le\; e^{-\kappa t}\,W_2(q_0, \tilde{q}_0), \label{eq:abs-w2-cont}\\
+\Delta F(q(t)) &\;\le\; e^{-2\kappa t}\,\Delta F(q_0), \label{eq:abs-ent-cont}\\
+I_{\mathrm{rel}}(q(t)) &\;\le\; e^{-2\kappa t}\,I_{\mathrm{rel}}(q_0). \label{eq:abs-fish-cont}
+\end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $\Omega$ is convex and $\Hess F \succeq \kappa I$ on $\Omega$, the fundamental theorem of calculus along the segment $(1-s)q_1 + s q_2 \subset \Omega$ gives
+\begin{equation}\label{eq:sc-taylor}
+F(q_2) \;\ge\; F(q_1) + \langle \nabla F(q_1),\, q_2 - q_1 \rangle + \frac{\kappa}{2}\|q_2 - q_1\|_2^2 \qquad \forall\, q_1, q_2 \in \Omega.
+\end{equation}
+Setting $q_1 = q^\star$ (where $\nabla F(q^\star) = 0$) and $q_2 = q$ yields~\eqref{eq:abs-t2}. Setting $q_1 = q$ and $q_2 = q^\star$ gives
+\[
+\Delta F(q) = F(q) - F(q^\star) \le \langle \nabla F(q),\, q - q^\star \rangle - \frac{\kappa}{2}\|q - q^\star\|_2^2,
+\]
+and applying Cauchy--Schwarz $\langle \nabla F(q), q - q^\star \rangle \le \|\nabla F(q)\|_2 \|q - q^\star\|_2$ yields~\eqref{eq:abs-hwi}. Completing the square in~\eqref{eq:abs-hwi},
+\[
+W_2\sqrt{I_{\mathrm{rel}}} - \frac{\kappa}{2} W_2^2
+= \frac{1}{2\kappa} I_{\mathrm{rel}} - \frac{1}{2\kappa}\bigl(\kappa W_2 - \sqrt{I_{\mathrm{rel}}}\bigr)^2
+\le \frac{1}{2\kappa} I_{\mathrm{rel}},
+\]
+establishes~\eqref{eq:abs-lsi} (with equality iff $\sqrt{I_{\mathrm{rel}}} = \kappa W_2$ and $q = q^\star$ via~\eqref{eq:abs-t2}).
+
+For~(iv), since $\frac{d}{dt} F(q(t)) = -\|\nabla F(q(t))\|_2^2 \le 0$, $q(t)$ remains inside the compact sublevel set $\{F \le F(q_0)\} \subset \Omega$, guaranteeing global existence in $\Omega$ for all $t \ge 0$. Differentiating $\frac{1}{2}\|q(t) - \tilde{q}(t)\|_2^2$ gives
+\[
+\frac{1}{2}\frac{d}{dt}\|q(t) - \tilde{q}(t)\|_2^2
+= -\langle \nabla F(q(t)) - \nabla F(\tilde{q}(t)),\, q(t) - \tilde{q}(t) \rangle
+\le -\kappa\|q(t) - \tilde{q}(t)\|_2^2,
+\]
+integrating to~\eqref{eq:abs-w2-cont}. Similarly, $\frac{d}{dt}\Delta F(q(t)) = -I_{\mathrm{rel}}(q(t)) \le -2\kappa \Delta F(q(t))$ by~\eqref{eq:abs-lsi} yields~\eqref{eq:abs-ent-cont}, and $\frac{d}{dt} I_{\mathrm{rel}}(q(t)) = -2\langle \nabla F(q), \Hess F(q) \nabla F(q) \rangle \le -2\kappa I_{\mathrm{rel}}(q(t))$ yields~\eqref{eq:abs-fish-cont}.
+\end{proof}
+
+\begin{remark}[Optimal Transport Interpretation of $W_2$]
+For two ordered root configurations $q = (q_1 > \dots > q_d)$ and $\tilde{q} = (\tilde{q}_1 > \dots > \tilde{q}_d)$ in a Weyl chamber, the rearrangement inequality guarantees that the monotone matching $q_i \leftrightarrow \tilde{q}_i$ achieves the exact $2$-Wasserstein distance between the empirical root measures $\mu_p = \frac{1}{d}\sum_{i=1}^d \delta_{q_i}$ and $\mu_{\tilde{p}} = \frac{1}{d}\sum_{i=1}^d \delta_{\tilde{q}_i}$:
+\[
+W_2^2(\mu_p, \mu_{\tilde{p}}) \;=\; \frac{1}{d}\min_{\pi \in S_d}\sum_{i=1}^d (q_i - \tilde{q}_{\pi(i)})^2 \;=\; \frac{1}{d}\|q - \tilde{q}\|_2^2.
+\]
+On the circular alcove $\A_d$, $W_{2,\T}^2(\theta, \theta^\star) = \min_{s \in \Z_d, \, \alpha \in \R} \sum_{k=1}^d (\theta_{k+s} - \theta_k^\star - \alpha)^2$ is the exact rotation-invariant Wasserstein-$2$ distance on $\T$.
+\end{remark}
+
+\section{Theorem 1: Unified Finite-Free Otto--Villani Quartet Across All Four Classical Root Systems}\label{sec:ov-quartet}
+
+We now define the four canonical finite-free free energies on their respective Weyl chambers and prove exact global strong convexity in each case:
+
+\begin{enumerate}
+\item \textbf{Hermite ($A_{d-1}$, additive $\boxplus_d$):} On $\W_d = \{x \in \R^d : x_1 > x_2 > \dots > x_d\}$,
+\begin{equation}\label{eq:F-herm}
+F_{\Herm}(x) \;:=\; \frac{1}{4}\sum_{i=1}^d x_i^2 - \sum_{1 \le i < j \le d} \log(x_i - x_j).
+\end{equation}
+Its unique minimizer is the root vector $x^\star$ of the probabilists' Hermite polynomial $\He_d(x)$ (which obeys $\He_d'' - x \He_d' + d \He_d = 0$, hence Stieltjes's equilibrium equation $\frac{1}{2}x_i^\star = \sum_{j\neq i} \frac{1}{x_i^\star - x_j^\star}$). Its relative Fisher information is $I_{\Herm}(x) = \sum_{i=1}^d (\frac{1}{2}x_i - s_i(x))^2 = \Phi_d(x) - \frac{d(d-1)}{2} + \frac{1}{4}\sum_{i=1}^d x_i^2$, where $s_i(x) = \sum_{j\neq i}(x_i-x_j)^{-1}$ is the finite-free Calogero--Moser score vector and $\Phi_d(x) = \sum_i s_i(x)^2$ is the finite-free Fisher information~\cite{Marcus2021,GarzaVargasSrivastavaStier2026}.
+
+\item \textbf{Circular Unitary ($\widetilde{A}_{d-1}$, unitary $\star_d$):} On the circular Weyl alcove $\A_d = \{\theta \in \R^d : \theta_1 > \theta_2 > \dots > \theta_d > \theta_1 - 2\pi\}$ modulo global rotation $\R\mathbf{1}$ (equivalently the hyperplane $\sum_{i=1}^d \theta_i = \text{const}$),
+\begin{equation}\label{eq:F-circ}
+F_{\T}(\theta) \;:=\; -\sum_{1 \le i < j \le d} \log\!\left(2\sin\frac{\theta_i - \theta_j}{2}\right) \;=\; -\chi_{\T}(p),
+\end{equation}
+where $p(z) = \prod_{k=1}^d (z - e^{i\theta_k})$ is a unitary polynomial~\cite{Eriksson2026FiniteFree}. Its unique minimizer modulo $\R\mathbf{1}$ is the equally spaced $d$-th roots of unity $\theta_k^\star = \frac{2\pi(d - k)}{d}$ ($p^\star(z) = z^d - 1$, where $F_{\T}(\theta^\star) = -\frac{d}{2}\log d$), and its relative Fisher information is the exact unitary finite-free Fisher information $I_{\T}(\theta) = \Phi_{\T}(p) = \sum_{i=1}^d \bigl(\frac{1}{2}\sum_{j\neq i}\cot\frac{\theta_i-\theta_j}{2}\bigr)^2$.
+
+\item \textbf{Laguerre ($B_d/C_d$, multiplicative $\boxtimes_d$):} For $\alpha > -1$ and positive-rooted polynomials $p(x) = \prod_{i=1}^d (x - \lambda_i)$ ($\lambda_1 > \dots > \lambda_d > 0$), pass to singular-value coordinates $y_i := \sqrt{\lambda_i}$ in the positive Weyl cone $\W_d^+ = \{y \in \R^d : y_1 > \dots > y_d > 0\}$, and define
+\begin{equation}\label{eq:F-lag}
+F_{\Lag}^{(\alpha)}(y) \;:=\; \frac{1}{2}\sum_{i=1}^d y_i^2 - (\alpha + 1)\sum_{i=1}^d \log y_i - \sum_{1 \le i < j \le d} \bigl(\log(y_i - y_j) + \log(y_i + y_j)\bigr).
+\end{equation}
+Observe that $\log(y_i - y_j) + \log(y_i + y_j) = \log(\lambda_i - \lambda_j)$, so $F_{\Lag}^{(\alpha)}(y)$ is precisely the Laguerre log-gas energy expressed in singular-value coordinates! Its unique minimizer is $y_i^\star = \sqrt{\lambda_i^\star}$, where $\lambda_i^\star$ are the roots of the generalized Laguerre polynomial $L_d^{(\alpha)}(x)$ (satisfying $x L'' + (\alpha+1-x)L' + d L = 0$, hence $\sum_{j\neq i}(\frac{1}{y_i^\star - y_j^\star} + \frac{1}{y_i^\star + y_j^\star}) = \sum_{j\neq i}\frac{2y_i^\star}{\lambda_i^\star - \lambda_j^\star} = y_i^\star - \frac{\alpha+1}{y_i^\star}$).
+
+\item \textbf{Jacobi ($BC_d$):} For $\alpha, \beta > -1$ and polynomials $p(x) = \prod_{i=1}^d (x - x_i)$ with roots in $(-1, 1)$, pass to angular cosine coordinates $\theta_i := \arccos(x_i)$ in the $BC_d$ Weyl alcove $\A_d^{BC} = \{\theta \in \R^d : 0 < \theta_1 < \dots < \theta_d < \pi\}$, and define
+\begin{equation}\label{eq:F-jac}
+\begin{aligned}
+F_{\Jac}^{(\alpha,\beta)}(\theta) &\;:=\; -(\alpha + 1)\sum_{i=1}^d \log\!\left(\sin\frac{\theta_i}{2}\right) - (\beta + 1)\sum_{i=1}^d \log\!\left(\cos\frac{\theta_i}{2}\right) \\
+&\qquad - \sum_{1 \le i < j \le d} \left[\log\!\left(\sin\frac{\theta_j - \theta_i}{2}\right) + \log\!\left(\sin\frac{\theta_j + \theta_i}{2}\right)\right].
+\end{aligned}
+\end{equation}
+Using $1 - \cos\theta = 2\sin^2\frac{\theta}{2}$, $1 + \cos\theta = 2\cos^2\frac{\theta}{2}$, and $\cos\theta_i - \cos\theta_j = 2\sin\frac{\theta_j-\theta_i}{2}\sin\frac{\theta_j+\theta_i}{2}$, $F_{\Jac}^{(\alpha,\beta)}(\theta)$ equals the Jacobi log-gas energy $-\frac{\alpha+1}{2}\sum\log(1-x_i) - \frac{\beta+1}{2}\sum\log(1+x_i) - \sum_{i<j}\log(x_i-x_j)$ up to an additive constant, and its unique minimizer is $\theta_i^\star = \arccos(x_i^\star)$ at the roots of the Jacobi polynomial $P_d^{(\alpha,\beta)}(x)$.
+\end{enumerate}
+
+\begin{theorem}[Unified Finite-Free Otto--Villani Quartet Across Classical Root Systems]\label{thm:ov-quartet}
+For every degree $d \ge 2$ and every $\alpha, \beta > -1$, the four free energies~\eqref{eq:F-herm}--\eqref{eq:F-jac} satisfy the exact global strong-convexity bounds on their respective Weyl chambers:
+\begin{align}
+\Hess F_{\Herm}(x) &\;\succeq\; \frac{1}{2}\,I_d \qquad \text{on } \W_d, \label{eq:curv-herm}\\
+\Hess F_{\T}(\theta) &\;\succeq\; \frac{d}{4}\,P_{\mathbf{1}^\perp} \qquad \text{on } \A_d, \label{eq:curv-circ}\\
+\Hess F_{\Lag}^{(\alpha)}(y) &\;\succeq\; 1\cdot I_d \qquad \text{on } \W_d^+, \label{eq:curv-lag}\\
+\Hess F_{\Jac}^{(\alpha,\beta)}(\theta) &\;\succeq\; \left(\frac{\bigl(\sqrt{\alpha+1} + \sqrt{\beta+1}\bigr)^2}{4} + \frac{d - 1}{2}\right) I_d \qquad \text{on } \A_d^{BC}. \label{eq:curv-jac}
+\end{align}
+Consequently, by Lemma~\ref{lem:abstract-ov}, all four classical ensembles obey the exact finite-degree Talagrand ($T_2$), Log-Sobolev, HWI, and exponential Wasserstein-$2$ / entropy / Fisher contraction inequalities~\eqref{eq:abs-t2}--\eqref{eq:abs-fish-cont} with $\kappa = \kappa_{\mathrm{glob}}$ given by~\eqref{eq:curv-herm}--\eqref{eq:curv-jac} for every $d \ge 2$.
+\end{theorem}
+
+\begin{proof}
+We compute the Hessian quadratic form $v^\top \Hess F(q)\, v$ in each Weyl chamber directly:
+
+\emph{(1) Hermite~\eqref{eq:curv-herm}:} For any $v \in \R^d$,
+\[
+v^\top \Hess F_{\Herm}(x)\, v \;=\; \frac{1}{2}\sum_{i=1}^d v_i^2 + \sum_{1 \le i < j \le d} \frac{(v_i - v_j)^2}{(x_i - x_j)^2} \;\ge\; \frac{1}{2}\|v\|_2^2.
+\]
+
+\emph{(2) Circular Unitary~\eqref{eq:curv-circ}:} Since $\frac{d^2}{du^2}\bigl(-\log\sin\frac{u}{2}\bigr) = \frac{1}{4\sin^2(u/2)} \ge \frac{1}{4}$ for all $u \in (0, 2\pi)$, for every $v \in \R^d$ with $\sum_{i=1}^d v_i = 0$ (i.e.\ $v \perp \mathbf{1}$):
+\[
+v^\top \Hess F_{\T}(\theta)\, v
+= \sum_{1 \le i < j \le d} \frac{(v_i - v_j)^2}{4\sin^2\frac{\theta_i - \theta_j}{2}}
+\ge \frac{1}{4}\sum_{1 \le i < j \le d} (v_i - v_j)^2
+= \frac{1}{4}\left(d\sum_{i=1}^d v_i^2 - \Bigl(\sum_{i=1}^d v_i\Bigr)^2\right)
+= \frac{d}{4}\|v\|_2^2.
+\]
+
+\emph{(3) Laguerre~\eqref{eq:curv-lag}:} For $\alpha > -1$ (so $\alpha + 1 > 0$) and any $v \in \R^d$,
+\[
+v^\top \Hess F_{\Lag}^{(\alpha)}(y)\, v
+= \sum_{i=1}^d \left(1 + \frac{\alpha + 1}{y_i^2}\right) v_i^2
++ \sum_{1 \le i < j \le d} \left(\frac{(v_i - v_j)^2}{(y_i - y_j)^2} + \frac{(v_i + v_j)^2}{(y_i + y_j)^2}\right)
+\ge \|v\|_2^2.
+\]
+
+\emph{(4) Jacobi~\eqref{eq:curv-jac}:} Differentiating~\eqref{eq:F-jac} twice gives
+\[
+v^\top \Hess F_{\Jac}^{(\alpha,\beta)}(\theta)\, v
+= \sum_{i=1}^d \left(\frac{\alpha + 1}{4\sin^2\frac{\theta_i}{2}} + \frac{\beta + 1}{4\cos^2\frac{\theta_i}{2}}\right) v_i^2
++ \sum_{1 \le i < j \le d} \left(\frac{(v_j - v_i)^2}{4\sin^2\frac{\theta_j - \theta_i}{2}} + \frac{(v_j + v_i)^2}{4\sin^2\frac{\theta_j + \theta_i}{2}}\right).
+\]
+For the wall term, set $p = \sqrt{\alpha+1} > 0$, $q = \sqrt{\beta+1} > 0$, $s = \sin\frac{\theta_i}{2} > 0$, $c = \cos\frac{\theta_i}{2} > 0$ ($s^2 + c^2 = 1$). By the exact Cauchy--Schwarz identity
+\[
+\left(\frac{p^2}{s^2} + \frac{q^2}{c^2}\right)(s^2 + c^2) - (p + q)^2
+= \left(\frac{pc}{s} - \frac{qs}{c}\right)^2 \;\ge\; 0,
+\]
+each wall coefficient is $\ge \frac{(\sqrt{\alpha+1} + \sqrt{\beta+1})^2}{4}$ (with sharp equality at $\tan^2\frac{\theta_i}{2} = \sqrt{(\alpha+1)/(\beta+1)}$). For the $BC_d$ interaction term, using $\sin^2 \le 1$ and the exact parallelogram identity $(v_j - v_i)^2 + (v_j + v_i)^2 = 2(v_i^2 + v_j^2)$,
+\[
+\sum_{1 \le i < j \le d} \left(\frac{(v_j - v_i)^2}{4\sin^2\frac{\theta_j - \theta_i}{2}} + \frac{(v_j + v_i)^2}{4\sin^2\frac{\theta_j + \theta_i}{2}}\right)
+\ge \frac{1}{4}\sum_{1 \le i < j \le d} 2(v_i^2 + v_j^2)
+= \frac{d - 1}{2}\sum_{i=1}^d v_i^2.
+\]
+Adding the two lower bounds establishes~\eqref{eq:curv-jac}. Notice also that in all four cases $F(q) \to +\infty$ at the chamber boundary and at infinity (for $\W_d, \W_d^+$), and the unique critical point $q^\star$ is the orthogonal-polynomial equilibrium by the classical Stieltjes identities. Applying Lemma~\ref{lem:abstract-ov} completes the proof.
+\end{proof}
+
+\begin{remark}[Infinite-Degree Recovery]
+For Circular Unitary ($\kappa_{\T} = d/4$), scaling by $1/d^2$ converts $F_{\T}(\theta)/d^2 \to -\frac{1}{2}\iint\log|e^{i\theta}-e^{i\phi}|\,d\mu(\theta)d\mu(\phi)$, $\frac{1}{d}W_{2,\T}^2 \to W_{2,\T}^2(\mu, m)$, and $\Phi_{\T}/d^3 \to \frac{1}{4}\Phi_{\T}^*(\mu)$, recovering non-degenerate $O(1)$ free circular transport-entropy and Log-Sobolev bounds in the $d \to \infty$ limit! Similarly, rescaling Hermite roots by $1/\sqrt{d}$ recovers the finite-to-infinite semicircle scaling of Biane--Voiculescu~\cite{BianeVoiculescu2001} and Ledoux--Popescu~\cite{LedouxPopescu2009}.
+\end{remark}
+
+\section{Theorem 2: Exact Vieta--Sturm--Liouville Linearization Duality and Equilibrium Spectra}\label{sec:vsl-duality}
+
+We now unveil the deeper algebraic miracle underlying the four nonlinear gradient flows $\dot{q} = -\nabla F(q)$ of Theorem~\ref{thm:ov-quartet}: under the Vieta map from roots to monic polynomials, every single one of them is \emph{globally linearized} by a classical second-order Sturm--Liouville differential operator!
+
+\begin{theorem}[Vieta--Sturm--Liouville Linearization Duality and Exact Equilibrium Spectra]\label{thm:vsl-duality}
+For every degree $d \ge 2$ and every $\alpha, \beta > -1$, associate to a smooth trajectory $q(t)$ in each Weyl chamber its monic root polynomial $p_t$:
+\begin{enumerate}
+\item[\textup{(a)}] \textbf{Hermite:} $p_t(x) = \prod_{i=1}^d (x - x_i(t))$ satisfies $\dot{x} = -\nabla F_{\Herm}(x)$ if and only if $p_t$ solves the linear Hermite Ornstein--Uhlenbeck PDE
+\begin{equation}\label{eq:pde-herm}
+\partial_t p_t(x) \;=\; -\frac{1}{2}\bigl(p_t''(x) - x\,p_t'(x) + d\,p_t(x)\bigr).
+\end{equation}
+\item[\textup{(b)}] \textbf{Circular Unitary:} $p_t(z) = \prod_{j=1}^d (z - e^{i\theta_j(t)})$ satisfies $\dot{\theta} = -\nabla F_{\T}(\theta)$ if and only if $p_t$ solves the linear circular heat PDE
+\begin{equation}\label{eq:pde-circ}
+\partial_t p_t(z) \;=\; \frac{1}{2}\bigl(z^2 p_t''(z) - (d - 1) z\,p_t'(z)\bigr).
+\end{equation}
+\item[\textup{(c)}] \textbf{Laguerre:} $p_t(x) = \prod_{i=1}^d (x - y_i(t)^2)$ satisfies $\dot{y} = -\nabla F_{\Lag}^{(\alpha)}(y)$ if and only if $p_t$ solves the linear Laguerre PDE
+\begin{equation}\label{eq:pde-lag}
+\partial_t p_t(x) \;=\; -2\bigl(x\,p_t''(x) + (\alpha + 1 - x)\,p_t'(x) + d\,p_t(x)\bigr).
+\end{equation}
+\item[\textup{(d)}] \textbf{Jacobi:} $p_t(x) = \prod_{i=1}^d (x - \cos\theta_i(t))$ satisfies $\dot{\theta} = -\nabla F_{\Jac}^{(\alpha,\beta)}(\theta)$ if and only if $p_t$ solves the linear Jacobi PDE
+\begin{equation}\label{eq:pde-jac}
+\partial_t p_t(x) \;=\; -\frac{1}{2}\Bigl((1 - x^2)\,p_t''(x) + \bigl(\beta - \alpha - (\alpha + \beta + 2)x\bigr)\,p_t'(x) + d(d + \alpha + \beta + 1)\,p_t(x)\Bigr).
+\end{equation}
+\end{enumerate}
+In particular, expanding $p_t$ in the corresponding monic orthogonal basis $\{Q_m\}_{m=0}^d$ (with $Q_m \in \{\He_m, z^m, L_m^{(\alpha)}, P_m^{(\alpha,\beta)}\}$) yields exact decoupled exponential relaxation,
+\[
+p_t \;=\; Q_d + \sum_{m=0}^{d-1} c_m(0)\,e^{-\mu_{d-m} t}\,Q_m \qquad (t \ge 0),
+\]
+and the complete equilibrium Hessian spectrum $\Spec(\Hess F(q^\star))$ is exact in closed form:
+\begin{align}
+\Spec\bigl(\Hess F_{\Herm}(x^\star)\bigr) &= \left\{\frac{k}{2} : k = 1, 2, \dots, d\right\}, \label{eq:spec-herm}\\
+\Spec\bigl(\Hess F_{\T}(\theta^\star)\bigr) &= \left\{\frac{k(d - k)}{2} : k = 0, 1, \dots, d - 1\right\}, \label{eq:spec-circ}\\
+\Spec\bigl(\Hess F_{\Lag}^{(\alpha)}(y^\star)\bigr) &= \bigl\{2k : k = 1, 2, \dots, d\bigr\} \qquad \text{(independent of $\alpha > -1$!)}, \label{eq:spec-lag}\\
+\Spec\bigl(\Hess F_{\Jac}^{(\alpha,\beta)}(\theta^\star)\bigr) &= \left\{\frac{k(2d + \alpha + \beta + 1 - k)}{2} : k = 1, 2, \dots, d\right\}. \label{eq:spec-jac}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+For any monic polynomial $p(x) = \prod_{i=1}^d (x - \lambda_i)$ with simple roots $\lambda_1, \dots, \lambda_d$, logarithmic differentiation yields $\frac{p''(\lambda_i)}{p'(\lambda_i)} = 2\sum_{j\neq i}\frac{1}{\lambda_i - \lambda_j}$, and differentiating $p_t(\lambda_i(t)) = 0$ gives $\partial_t p_t(\lambda_i) = -p_t'(\lambda_i)\,\dot{\lambda}_i$. Because a degree-$(d-1)$ polynomial is uniquely determined by its values at the $d$ distinct roots $\lambda_1, \dots, \lambda_d$ (Lagrange interpolation), any linear PDE $\partial_t p_t = \mathcal{A} p_t$ preserving monicity (so $\deg(\mathcal{A} p_t) \le d - 1$) is equivalent to the root ODE $\dot{\lambda}_i = -(\mathcal{A} p_t)(\lambda_i) / p_t'(\lambda_i)$ for $i = 1, \dots, d$:
+
+\begin{itemize}
+\item \emph{Hermite~\eqref{eq:pde-herm}:} Evaluating $\mathcal{A}_H p = -\frac{1}{2}(p'' - x p' + d p)$ at $x = x_i$ (where $p(x_i) = 0$) gives
+\[
+-\frac{(\mathcal{A}_H p)(x_i)}{p'(x_i)} = \frac{1}{2}\frac{p''(x_i)}{p'(x_i)} - \frac{1}{2} x_i = \sum_{j\neq i}\frac{1}{x_i - x_j} - \frac{1}{2} x_i = -\nabla_i F_{\Herm}(x).
+\]
+Furthermore, $\mathcal{A}_H(x^d) = -\frac{1}{2}(d(d-1)x^{d-2} - d x^d + d x^d)$ has degree $d - 2 < d$, so $\mathcal{A}_H$ maps monic degree-$d$ polynomials into $\operatorname{span}\{1, \dots, x^{d-1}\}$.
+
+\item \emph{Circular Unitary~\eqref{eq:pde-circ}:} For $z_j = e^{i\theta_j}$, $\dot{z}_j = i z_j \dot{\theta}_j$, so $\partial_t p_t(z_j) = -i z_j p_t'(z_j)\dot{\theta}_j$. Using $\frac{2 z_j}{z_j - z_l} = 1 - i\cot\frac{\theta_j - \theta_l}{2}$, we obtain
+\[
+\frac{z_j p''(z_j)}{p'(z_j)} = \sum_{l\neq j} \frac{2 z_j}{z_j - z_l} = (d - 1) - i\sum_{l\neq j} \cot\frac{\theta_j - \theta_l}{2}.
+\]
+Hence evaluating $\mathcal{A}_{\T} p = \frac{1}{2}(z^2 p'' - (d-1)z p')$ at $z = z_j$ gives
+\begin{align*}
+(\mathcal{A}_{\T} p)(z_j) &= -\frac{i}{2}\,z_j\,p'(z_j)\sum_{l\neq j}\cot\frac{\theta_j-\theta_l}{2}, \\
+\dot{\theta}_j &= -\frac{(\mathcal{A}_{\T} p)(z_j)}{i z_j p'(z_j)} = \frac{1}{2}\sum_{l\neq j}\cot\frac{\theta_j-\theta_l}{2} = -\nabla_j F_{\T}(\theta).
+\end{align*}
+Notice that $\mathcal{A}_{\T}(z^d) = \frac{1}{2}(d(d-1) - (d-1)d)z^d = 0$ and $\mathcal{A}_{\T}(1) = 0$! (The $m=0$ zero mode corresponds to the global rotation $z^d - e^{i\phi}$ preserving $z^d$.)
+
+\item \emph{Laguerre~\eqref{eq:pde-lag}:} With $\lambda_i = y_i^2$, $\dot{\lambda}_i = 2 y_i \dot{y}_i$ and $\frac{2 y_i}{\lambda_i - \lambda_j} = \frac{1}{y_i - y_j} + \frac{1}{y_i + y_j}$. Evaluating $\mathcal{A}_L p = -2(x p'' + (\alpha + 1 - x)p' + d p)$ at $x = \lambda_i = y_i^2$ yields
+\begin{align*}
+\dot{y}_i &= -\frac{(\mathcal{A}_L p)(y_i^2)}{2 y_i p'(y_i^2)}
+= y_i \frac{p''(y_i^2)}{p'(y_i^2)} + \frac{\alpha + 1 - y_i^2}{y_i} \\
+&= \sum_{j\neq i}\left(\frac{1}{y_i - y_j} + \frac{1}{y_i + y_j}\right) + \frac{\alpha + 1}{y_i} - y_i
+= -\nabla_i F_{\Lag}^{(\alpha)}(y),
+\end{align*}
+and $\mathcal{A}_L(x^d)$ has leading coefficient $-2(-d + d) = 0$, hence degree $\le d - 1$.
+
+\item \emph{Jacobi~\eqref{eq:pde-jac}:} With $x_i = \cos\theta_i$, we have $\dot{x}_i = -\sin\theta_i\,\dot{\theta}_i$, so $\dot{\theta}_i = \frac{(\mathcal{A}_J p)(x_i)}{\sin\theta_i\, p'(x_i)}$. Using the exact trigonometric identity $\cot\frac{u-v}{2} + \cot\frac{u+v}{2} = \frac{\sin u}{\sin\frac{u-v}{2}\sin\frac{u+v}{2}} = \frac{2\sin u}{\cos v - \cos u}$, we obtain
+\[
+-\frac{(1 - x_i^2)\,p''(x_i)}{2\sin\theta_i\, p'(x_i)}
+= -\frac{\sin\theta_i}{2}\sum_{j\neq i}\frac{2}{\cos\theta_i - \cos\theta_j}
+= \frac{1}{2}\sum_{j\neq i}\left(\cot\frac{\theta_i - \theta_j}{2} + \cot\frac{\theta_i + \theta_j}{2}\right),
+\]
+which equals $-\partial_{\theta_i}\Bigl(-\sum_{a<b}\bigl[\log\sin\frac{\theta_b-\theta_a}{2} + \log\sin\frac{\theta_b+\theta_a}{2}\bigr]\Bigr)$. For the first-order drift term, using $1+\cos\theta = 2\cos^2\frac{\theta}{2}$, $1-\cos\theta = 2\sin^2\frac{\theta}{2}$, and $\sin\theta = 2\sin\frac{\theta}{2}\cos\frac{\theta}{2}$,
+\begin{align*}
+-\frac{\beta - \alpha - (\alpha+\beta+2)\cos\theta_i}{2\sin\theta_i}
+&= \frac{(\alpha+1)(1+\cos\theta_i) - (\beta+1)(1-\cos\theta_i)}{2\sin\theta_i} \\
+&= \frac{\alpha+1}{2}\cot\frac{\theta_i}{2} - \frac{\beta+1}{2}\tan\frac{\theta_i}{2} \\
+&= -\partial_{\theta_i}\Bigl(-(\alpha+1)\log\sin\frac{\theta_i}{2} - (\beta+1)\log\cos\frac{\theta_i}{2}\Bigr).
+\end{align*}
+Hence $\dot{\theta}_i = -\nabla_i F_{\Jac}^{(\alpha,\beta)}(\theta)$ identically, and the leading coefficient of $\mathcal{A}_J(x^d)$ is $-\frac{1}{2}(-d(d-1) - (\alpha+\beta+2)d + d(d+\alpha+\beta+1)) = 0$.
+\end{itemize}
+
+Finally, to extract the exact equilibrium Hessian spectra~\eqref{eq:spec-herm}--\eqref{eq:spec-jac}: because the roots of $Q_d$ are simple (nonzero Vandermonde determinant), the coordinate-to-coefficient Vieta map $\Psi : q \mapsto p$ is a local diffeomorphism around $q^\star$ with invertible Jacobian $D\Psi(q^\star)$. Conjugating the nonlinear ODE $\dot{q} = -\nabla F(q)$ by $\Psi$ yields $\partial_t p_t = \mathcal{A} p_t$; differentiating at the equilibrium $q^\star$ ($\Psi(q^\star) = Q_d$, $\nabla F(q^\star) = 0$) gives
+\[
+D\Psi(q^\star)\bigl(-\Hess F(q^\star)\bigr) D\Psi(q^\star)^{-1} \;=\; \mathcal{A}\big|_{T_{Q_d}\mathcal{P}_d^{\mathrm{monic}}}.
+\]
+Thus $\Spec(\Hess F(q^\star)) = \Spec(-\mathcal{A}|_{\mathcal{P}_{d-1}})$, whose eigenvalues on the orthogonal eigenbasis $\{Q_m\}_{m=0}^{d-1}$ are read off directly from the classical Sturm--Liouville equations:
+\begin{itemize}
+\item Hermite: $-\mathcal{A}_H(\He_m) = \frac{d - m}{2}\He_m$, giving $\frac{k}{2}$ ($k = d - m \in \{1,\dots,d\}$);
+\item Circular: $-\mathcal{A}_{\T}(z^m) = -\frac{1}{2}(m(m-1) - (d-1)m) z^m = \frac{m(d-m)}{2} z^m$ ($m = 0, \dots, d-1$);
+\item Laguerre: $-\mathcal{A}_L(L_m^{(\alpha)}) = 2(d - m) L_m^{(\alpha)}$, giving $2k$ ($k = 1, \dots, d$), strictly independent of $\alpha$;
+\item Jacobi: $-\mathcal{A}_J(P_m^{(\alpha,\beta)}) = \frac{1}{2}\bigl(d(d+\alpha+\beta+1) - m(m+\alpha+\beta+1)\bigr)P_m^{(\alpha,\beta)} = \frac{k(2d+\alpha+\beta+1-k)}{2} P_m^{(\alpha,\beta)}$ ($k = d - m \in \{1,\dots,d\}$). \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Theorem 3: Universal Factor-of-2 Curvature--Spectral Gap Law and Scaling Sharpness}\label{sec:sharpness}
+
+Comparing Theorem~\ref{thm:ov-quartet} with Theorem~\ref{thm:vsl-duality} reveals a striking universal phenomenon across all four classical root systems: the local spectral gap $\lambda_{\min}(\Hess F^\star)$ at equilibrium is asymptotically \emph{twice} the global Weyl-chamber curvature $\kappa_{\mathrm{glob}}$, yet in the unbounded chambers (centered Hermite and Laguerre) the global Otto--Villani constants cannot exceed $\kappa_{\mathrm{glob}}$!
+
+\begin{theorem}[Universal Factor-of-2 Curvature Gap and Global Scaling Sharpness]\label{thm:sharpness}
+Let $\lambda_{\min}$ denote the smallest nontrivial eigenvalue of $\Hess F(q^\star)$ (on the centered subspace $\sum x_i = 0$ for Hermite, on $\mathbf{1}^\perp$ for Circular, and on $\R^d$ for Laguerre and Jacobi). Then:
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Strict local-vs-global gap with universal limit $2$:} For every $d \ge 2$ and every $\alpha, \beta > -1$ (with $d \ge 3$ for Circular),
+\begin{align*}
+\frac{\lambda_{\min}(\Hess F_{\Herm}|_{\mathbf{1}^\perp})}{\kappa_{\Herm}} &= \frac{1}{1/2} = 2,
+\qquad
+\frac{\lambda_{\min}(\Hess F_{\Lag}^{(\alpha)})}{\kappa_{\Lag}} = \frac{2}{1} = 2, \\
+\frac{\lambda_{\min}(\Hess F_{\T}|_{\mathbf{1}^\perp})}{\kappa_{\T}} &= \frac{(d-1)/2}{d/4} = 2 - \frac{2}{d} > 1, \\
+\frac{\lambda_{\min}(\Hess F_{\Jac}^{(\alpha,\beta)})}{\kappa_{\Jac}} &= \frac{2(2d+\alpha+\beta)}{(\sqrt{\alpha+1}+\sqrt{\beta+1})^2 + 2(d-1)} > 1,
+\end{align*}
+and all four ratios converge to $2$ as $d \to \infty$ (with exact equality $4\lambda_{\min} - 4\kappa_{\Jac} = 2(d-1) + (\sqrt{\alpha+1}-\sqrt{\beta+1})^2 > 0$ for Jacobi).
+\item[\textup{(ii)}] \textbf{Global sharpness of $\kappa_{\Herm} = \frac{1}{2}$ (centered) and $\kappa_{\Lag} = 1$:} Despite the local spectral gap being $2\kappa_{\mathrm{glob}}$, no constant strictly larger than $\kappa_{\mathrm{glob}}$ holds globally for either Talagrand ($T_2$) or Log-Sobolev (LSI) in centered Hermite or Laguerre:
+\begin{align}
+\inf_{x \in \W_d \cap \mathbf{1}^\perp, \, x \neq x^\star} \frac{\Delta F_{\Herm}(x)}{\frac{1}{2} W_2^2(x, x^\star)}
+&= \inf_{x \in \W_d \cap \mathbf{1}^\perp, \, x \neq x^\star} \frac{\frac{1}{2} I_{\Herm}(x)}{\Delta F_{\Herm}(x)} \;=\; \frac{1}{2} \;=\; \kappa_{\Herm}, \label{eq:sharp-herm}\\
+\inf_{y \in \W_d^+, \, y \neq y^\star} \frac{\Delta F_{\Lag}^{(\alpha)}(y)}{\frac{1}{2} W_2^2(y, y^\star)}
+&= \inf_{y \in \W_d^+, \, y \neq y^\star} \frac{\frac{1}{2} I_{\Lag}^{(\alpha)}(y)}{\Delta F_{\Lag}^{(\alpha)}(y)} \;=\; 1 \;=\; \kappa_{\Lag}. \label{eq:sharp-lag}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(i) follows directly from Theorems~\ref{thm:ov-quartet} and~\ref{thm:vsl-duality}. For Jacobi, setting $p = \sqrt{\alpha+1}$, $q = \sqrt{\beta+1}$, the exact algebraic identity
+\[
+4\lambda_{\min} - 4\kappa_{\Jac}
+= 2(2d + p^2 - 1 + q^2 - 1) - \bigl((p + q)^2 + 2(d - 1)\bigr)
+= 2(d - 1) + (p - q)^2 > 0
+\]
+proves $\lambda_{\min} > \kappa_{\Jac}$ for all $d \ge 2$ and $\alpha, \beta > -1$, and dividing by $4\kappa_{\Jac} = 2d + O(1)$ gives limit $2$ as $d \to \infty$.
+
+For Part~(ii), evaluate along the radial dilation family $q_R := R\,q^\star$ ($R > 1$), which stays inside $\W_d \cap \mathbf{1}^\perp$ (for Hermite) and $\W_d^+$ (for Laguerre). In Laguerre, let $S_2 := \|y^\star\|_2^2 = \sum_{i=1}^d \lambda_i^\star = d(d + \alpha) > 0$ (by Vieta's formula on $L_d^{(\alpha)}$) and $M := d(\alpha + 1) + d(d - 1) = d(d + \alpha) = S_2$. Using homogeneity of logarithms and scores ($\nabla_y (-\sum(\alpha+1)\log y_i - \sum_{i<j}\log(y_i^2-y_j^2))$ scales as $R^{-1}$, and at $y^\star$ equals $-y^\star$!):
+\begin{align*}
+\Delta F_{\Lag}^{(\alpha)}(R y^\star) &= \frac{S_2}{2}(R^2 - 1) - M \log R, \\
+\frac{1}{2} W_2^2(R y^\star, y^\star) &= \frac{S_2}{2}(R - 1)^2, \\
+\nabla F_{\Lag}^{(\alpha)}(R y^\star) &= \Bigl(R - \frac{1}{R}\Bigr) y^\star \implies \frac{1}{2} I_{\Lag}^{(\alpha)}(R y^\star) = \frac{S_2}{2}\Bigl(R - \frac{1}{R}\Bigr)^2.
+\end{align*}
+Taking $R \to \infty$:
+\begin{align*}
+\lim_{R\to\infty} \frac{\Delta F_{\Lag}^{(\alpha)}(R y^\star)}{\frac{1}{2} W_2^2(R y^\star, y^\star)} &= \lim_{R\to\infty} \frac{R^2 - 1 - 2\log R}{(R - 1)^2} = 1, \\
+\lim_{R\to\infty} \frac{\frac{1}{2} I_{\Lag}^{(\alpha)}(R y^\star)}{\Delta F_{\Lag}^{(\alpha)}(R y^\star)} &= \lim_{R\to\infty} \frac{(R - R^{-1})^2}{R^2 - 1 - 2\log R} = 1.
+\end{align*}
+Combined with the global lower bound $\ge 1$ from Theorem~\ref{thm:ov-quartet}, this proves~\eqref{eq:sharp-lag}. The identical calculation for centered Hermite ($S_2 = \sum (x_i^\star)^2 = d(d-1)$, $M = \binom{d}{2} = \frac{1}{2}S_2$, $\Delta F_{\Herm}(Rx^\star) = \frac{S_2}{4}(R^2 - 1 - 2\log R)$, $\frac{1}{2}I_{\Herm}(Rx^\star) = \frac{S_2}{8}(R - R^{-1})^2$) gives limit $\frac{1}{2} = \kappa_{\Herm}$ for both ratios, proving~\eqref{eq:sharp-herm}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,
+  height=6.2cm,
+  xlabel={Radial dilation factor $R > 0$ \quad ($y = R y^\star$ in Laguerre $\W_d^+$)},
+  ylabel={Effective $T_2$ / LSI ratio},
+  xmin=0.35, xmax=6.0,
+  ymin=0.85, ymax=2.45,
+  grid=major,
+  grid style={dashed, gray!35},
+  axis lines=left,
+  legend pos=north east,
+  legend style={font=\footnotesize, fill=white, fill opacity=0.92, draw=gray!50},
+  every axis label/.style={font=\small},
+  tick label style={font=\footnotesize},
+]
+  % Asymptotic global curvature kappa_Lag = 1
+  \addplot[black, thick, dashed, domain=0.35:6.0] {1};
+  \addlegendentry{Global Weyl curvature $\kappa_{\Lag} = 1$ (sharp infimum)}
+
+  % Local equilibrium spectral gap = 2
+  \addplot[gray!75!black, thick, dotted, domain=0.35:6.0] {2};
+  \addlegendentry{Local equilibrium spectral gap $\lambda_{\min} = 2$ (at $R = 1$)}
+
+  % Exact Talagrand ratio along radial dilation: (R^2 - 1 - 2 ln R) / (R - 1)^2
+  \addplot[blue!75!black, very thick, samples=120, domain=0.35:0.98] {(x^2 - 1 - 2*ln(x))/((x - 1)^2)};
+  \addplot[blue!75!black, very thick, samples=120, domain=1.02:6.0, forget plot] {(x^2 - 1 - 2*ln(x))/((x - 1)^2)};
+  \addlegendentry{Talagrand ratio $\Delta F(R y^\star) / (\frac{1}{2} W_2^2)$}
+
+  % Exact LSI ratio along radial dilation: (R - 1/R)^2 / (R^2 - 1 - 2 ln R)
+  \addplot[red!75!black, very thick, densely dashed, samples=120, domain=0.35:0.98] {((x - 1/x)^2)/(x^2 - 1 - 2*ln(x))};
+  \addplot[red!75!black, very thick, densely dashed, samples=120, domain=1.02:6.0, forget plot] {((x - 1/x)^2)/(x^2 - 1 - 2*ln(x))};
+  \addlegendentry{LSI ratio $\frac{1}{2} I_{\Lag}(R y^\star) / \Delta F(R y^\star)$}
+
+  % Mark equilibrium point (1, 2)
+  \addplot[only marks, mark=*, mark size=2.5pt, black, forget plot] coordinates {(1, 2)};
+  \draw[->, >=stealth, thin, black!75] (axis cs:0.92,1.46) -- (axis cs:0.99,1.94);
+  \node[font=\scriptsize, align=left, anchor=north west, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.5pt] at (axis cs:0.44,1.46) {Equilibrium $R = 1$:\\exact value $2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Exact radial dilation sharpness in Laguerre $\W_d^+$ (independent of degree $d \ge 2$ and parameter $\alpha > -1$, Theorem~\ref{thm:sharpness}). Both the Talagrand ($T_2$) and Log-Sobolev (LSI) ratios equal the local spectral gap $\lambda_{\min} = 2$ at equilibrium $R = 1$, yet decrease monotonically for $R > 1$ to the sharp global Weyl curvature $\kappa_{\Lag} = 1$ as $R \to \infty$. The identical curve (scaled by $\frac{1}{2}$) governs centered Hermite.}
+\label{fig:radial-sharpness}
+\end{figure}
+
+\section{Theorem 4: Fixed-Variance Hermite Phase Transition (\texorpdfstring{$d = 3$ vs.\ $d \ge 4$}{d = 3 vs. d >= 4}) and Circular Spectral-Gap Obstruction}\label{sec:phase}
+
+Theorem~\ref{thm:sharpness} shows that radial dilation $R \to \infty$ forces the global constant down to $\kappa_{\mathrm{glob}}$ on unbounded chambers. What happens when dilation is forbidden---either by fixing the variance $\sum_{i=1}^d x_i^2 = d(d - 1)$ on centered Hermite (leaving the compact sphere $S^{d-2} \cap \W_d$, where the local equilibrium spectral gap jumps to the $k=3$ skewness eigenvalue $\frac{3}{2}$!), or on the compact circular alcove $\A_d$ (where the local spectral gap is $\frac{d-1}{2}$)? We prove that \emph{both} compact settings exhibit subtle nonlinear curvature drops strictly below their local spectral gaps---with an exact phase transition between $d = 3$ and $d \ge 4$ for fixed-variance Hermite!
+
+\begin{theorem}[Fixed-Variance Hermite Phase Transition and Circular Spectral-Gap Obstruction]\label{thm:phase-transition}
+Let $\mathcal{S}_d := \{x \in \W_d : \sum_{i=1}^d x_i = 0,\; \sum_{i=1}^d x_i^2 = d(d - 1)\}$ be the centered fixed-variance Hermite Weyl sphere (containing $x^\star = \operatorname{roots}(\He_d)$, where the smallest tangent eigenvalue of $\Hess F_{\Herm}|_{T_{x^\star}\mathcal{S}_d}$ is $\frac{3}{2}$ for all $d \ge 3$).
+\begin{enumerate}
+\item[\textup{(i)}] \textbf{Exact $d = 3$ jump to $\frac{3}{2}$:} On $\mathcal{S}_3$, the geodesic arc-length curvature of $F_{\Herm}|_{\mathcal{S}_3}$ satisfies $\frac{d^2}{ds^2} F_{\Herm}(\gamma(s)) = \frac{3}{2\sin^2(3\phi)} \ge \frac{3}{2}$ everywhere, with equality at $x^\star$. Consequently, for every $x \in \mathcal{S}_3$,
+\begin{equation}\label{eq:d3-jump}
+\frac{3}{4}\,d_{\mathcal{S}_3}^2(x, x^\star) \;\le\; \Delta F_{\Herm}(x) \;\le\; \frac{1}{3}\,I_{\Herm}(x),
+\end{equation}
+where $d_{\mathcal{S}_3}(x, x^\star) \ge W_2(x, x^\star)$ is the geodesic distance on $\mathcal{S}_3$ and $I_{\Herm}(x) = \Phi_3(x) - \frac{3}{2}$ (note that the Euclidean gradient $\nabla F_{\Herm}(x)$ is already tangent to $\mathcal{S}_3$ because $\langle \nabla F_{\Herm}(x), x \rangle = \frac{1}{2}\sum x_i^2 - \binom{d}{2} = 0$!).
+\item[\textup{(ii)}] \textbf{Strict drop below $\frac{3}{2}$ at $d = 4$:} For $d = 4$, the exact algebraic configuration
+\[
+x_{\mathrm{w}} \;=\; \sqrt{\frac{6}{79}}\,(-9, -2, 3, 8) \;\in\; \mathcal{S}_4
+\]
+satisfies the exact rational identities
+\[
+\frac{\Delta(\He_4)^2}{\Delta(x_{\mathrm{w}})^2} \;=\; \frac{243087455521}{215070187500},
+\qquad
+\frac{2}{3}\,I_{\Herm}(x_{\mathrm{w}}) \;=\; \frac{27743731}{229408200},
+\]
+and the rigorous rational Taylor upper bound $\exp\!\bigl(\frac{27743731}{229408200}\bigr) < \frac{243087455521}{215070187500}$, proving strictly that
+\begin{equation}\label{eq:d4-drop}
+\inf_{x \in \mathcal{S}_4, \, x \neq x^\star} \frac{\frac{1}{2} I_{\Herm}(x)}{\Delta F_{\Herm}(x)} \;<\; \frac{3}{2} \qquad \text{(numerically $\approx 1.48137$ at $x_{\mathrm{w}}$)}.
+\end{equation}
+\item[\textup{(iii)}] \textbf{Circular Unitary strict gap below $\frac{d-1}{2}$ at $d = 3$:} On the circular alcove $\A_3$, the symmetric $3$-root configuration $\theta = (0, \alpha, 2\alpha)$ with exact rational Weierstrass angle $\tan\frac{\alpha}{2} = \frac{3}{2}$ satisfies
+\[
+\frac{\Delta_{\T}(z^3 - 1)^2}{\Delta_{\T}(\theta)^2} \;=\; \frac{28561}{27648},
+\qquad
+\Phi_{\T}(\theta) \;=\; \frac{1}{32},
+\]
+and the rigorous rational inequality $\exp\!\bigl(\frac{1}{32}\bigr) < \frac{28561}{27648}$, proving strictly that the optimal global circular LSI constant lies strictly below the local spectral gap $\frac{d-1}{2} = 1$:
+\begin{equation}\label{eq:circ-drop}
+\frac{3}{4} \;=\; \kappa_{\T} \;\le\; \inf_{\theta \in \A_3, \, \theta \not\equiv \theta^\star} \frac{\frac{1}{2}\Phi_{\T}(\theta)}{F_{\T}(\theta) - F_{\T}(\theta^\star)} \;<\; 1 \;=\; \frac{3 - 1}{2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (i).} Every $x \in \mathcal{S}_3$ satisfies $x_1 + x_2 + x_3 = 0$ and $x_1^2 + x_2^2 + x_3^2 = 6$, so the monic cubic $p(t) = (t - x_1)(t - x_2)(t - x_3) = t^3 - 3t - q$ is parameterized by the unique angle $\phi \in (0, \frac{\pi}{3})$ with $x_k(\phi) = 2\cos(\phi - \frac{2\pi k}{3})$ ($k = 0, 1, 2$, ordered $x_0 > x_1 > x_2$, with $x^\star$ at $\phi = \frac{\pi}{6}$). Direct trigonometric evaluation gives $\sum_{k=0}^2 (x_k'(\phi))^2 = 6$ (so arc length is $ds = \sqrt{6}\,d\phi$) and the exact discriminant identity
+\[
+\Delta(\phi)^2 \;=\; \prod_{0 \le i < j \le 2} (x_i(\phi) - x_j(\phi))^2 \;=\; 4\cdot 3^3 - 27(2\cos 3\phi)^2 \;=\; 108\sin^2(3\phi).
+\]
+Since $F_{\Herm}(x(\phi)) = \frac{3}{2} - \log\bigl(6\sqrt{3}\sin(3\phi)\bigr)$, differentiating twice with respect to arc length $s = \sqrt{6}\,\phi$ yields
+\[
+\frac{d^2}{ds^2} F_{\Herm}(x(\phi)) \;=\; \frac{1}{6}\frac{d^2}{d\phi^2}\bigl(-\log\sin(3\phi)\bigr) \;=\; \frac{9}{6\sin^2(3\phi)} \;=\; \frac{3}{2\sin^2(3\phi)} \;\ge\; \frac{3}{2}.
+\]
+Applying Lemma~\ref{lem:abstract-ov} in the $1$-dimensional arc-length coordinate $s \in (0, \sqrt{6}\pi/3)$ (noting that the Euclidean gradient $\nabla F_{\Herm}(x)$ satisfies $\langle \nabla F_{\Herm}(x), \mathbf{1} \rangle = 0$ and $\langle \nabla F_{\Herm}(x), x \rangle = \frac{1}{2}\sum x_i^2 - \sum_{i<j}\frac{x_i - x_j}{x_i - x_j} = \frac{d(d-1)}{2} - \binom{d}{2} = 0$, so its norm equals the intrinsic spherical gradient $|\frac{d}{ds} F_{\Herm}|$!) proves~\eqref{eq:d3-jump}.
+
+\emph{Part (ii).} For $x_{\mathrm{w}} = \sqrt{6/79}\,(-9, -2, 3, 8)$, $\sum x_i = 0$ and $\sum x_i^2 = \frac{6}{79}(81 + 4 + 9 + 64) = 12 = 4\cdot 3$, so $x_{\mathrm{w}} \in \mathcal{S}_4$. Direct rational arithmetic yields $\Delta(\He_4)^2 = 27648$, $\Delta(x_{\mathrm{w}})^2 = (6/79)^6 \cdot (7\cdot 12\cdot 17\cdot 5\cdot 10\cdot 5)^2$, hence $\Delta(\He_4)^2/\Delta(x_{\mathrm{w}})^2 = 243087455521 / 215070187500$, and $I_{\Herm}(x_{\mathrm{w}}) = \Phi_4(x_{\mathrm{w}}) - 3 = 27743731 / 152938800$. The strict inequality $\frac{1}{2} I_{\Herm}(x_{\mathrm{w}}) / \Delta F_{\Herm}(x_{\mathrm{w}}) < \frac{3}{2}$ is equivalent to $\frac{2}{3} I_{\Herm}(x_{\mathrm{w}}) < \log(\Delta(\He_4)^2/\Delta(x_{\mathrm{w}})^2)$, i.e.\ $\exp(r) < \frac{243087455521}{215070187500}$ for $r = \frac{27743731}{229408200} < \frac{1}{8}$. Using the exact elementary Taylor upper bound $\exp(r) < \sum_{k=0}^{N-1} \frac{r^k}{k!} + \frac{r^N}{N!(1 - r/(N+1))}$ (certified purely rationally in SymPy with $N = 20$), we obtain $\exp(r) < \frac{243087455521}{215070187500}$ with zero floating-point arithmetic, proving~\eqref{eq:d4-drop}.
+
+\emph{Part (iii).} For $\theta = (0, \alpha, 2\alpha)$ with $u = \tan\frac{\alpha}{2} = \frac{3}{2}$, we have $\sin^2\frac{\alpha}{2} = \frac{u^2}{1+u^2} = \frac{9}{13}$, $\sin\alpha = \frac{2u}{1+u^2} = \frac{12}{13}$, $\cot\frac{\alpha}{2} = \frac{2}{3}$, and $\cot\alpha = \frac{1-u^2}{2u} = -\frac{5}{12}$. Hence
+\[
+\Delta_{\T}(\theta)^2 = \Bigl(4\cdot\frac{9}{13}\Bigr)^2 \Bigl(4\cdot\frac{144}{169}\Bigr) = \frac{746496}{28561},
+\qquad
+\frac{\Delta_{\T}(z^3 - 1)^2}{\Delta_{\T}(\theta)^2} = \frac{27 \cdot 28561}{746496} = \frac{28561}{27648}.
+\]
+Meanwhile, the circular scores are $s_0 = -\frac{1}{2}(\cot\frac{\alpha}{2} + \cot\alpha) = -\frac{1}{2}(\frac{2}{3} - \frac{5}{12}) = -\frac{1}{8}$, $s_1 = 0$, $s_2 = +\frac{1}{8}$, giving $\Phi_{\T}(\theta) = 2(-\frac{1}{8})^2 = \frac{1}{32}$. The inequality $\frac{1}{2}\Phi_{\T}(\theta) < F_{\T}(\theta) - F_{\T}(\theta^\star) = \frac{1}{2}\log(\frac{28561}{27648})$ is equivalent to $\exp(\frac{1}{32}) < \frac{28561}{27648}$. Since $\frac{28561}{27648} = 1 + \frac{913}{27648} > 1 + 0.03302$ while $\exp(\frac{1}{32}) < 1 + \frac{1}{32} + \frac{1}{2\cdot 32^2} + \frac{1}{6\cdot 32^3} \cdot \frac{1}{1 - 1/128} < 1 + 0.03175$ (certified purely rationally in SymPy), we obtain $\exp(\frac{1}{32}) < \frac{28561}{27648}$, proving~\eqref{eq:circ-drop}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.82\textwidth,
+  height=6.2cm,
+  xlabel={Degree $d$},
+  ylabel={Constant value},
+  xmin=2.7, xmax=6.3,
+  ymin=0.65, ymax=2.65,
+  xtick={3, 4, 5, 6},
+  grid=major,
+  grid style={dashed, gray!35},
+  axis lines=left,
+  legend pos=north west,
+  legend style={font=\footnotesize, fill=white, fill opacity=0.92, draw=gray!50},
+  every axis label/.style={font=\small},
+  tick label style={font=\footnotesize},
+]
+  % Circular local spectral gap (d-1)/2
+  \addplot[blue!75!black, very thick, mark=square*, mark size=2.2pt] coordinates {
+    (3, 1.0) (4, 1.5) (5, 2.0) (6, 2.5)
+  };
+  \addlegendentry{Circular local spectral gap $\lambda_{\min} = \frac{d-1}{2}$ (Thm.~\ref{thm:vsl-duality})}
+
+  % Circular empirical optimal LSI (segregated probe, strictly < (d-1)/2)
+  \addplot[blue!60!cyan, thick, densely dashed, mark=triangle*, mark size=2.5pt] coordinates {
+    (3, 0.94005) (4, 1.38298) (5, 1.82981) (6, 2.27917)
+  };
+  \addlegendentry{Circular empirical inf LSI (strictly $< \frac{d-1}{2}$, Thm.~\ref{thm:phase-transition}(iii))}
+
+  % Circular global curvature d/4
+  \addplot[green!55!black, very thick, mark=*, mark size=2.2pt] coordinates {
+    (3, 0.75) (4, 1.0) (5, 1.25) (6, 1.5)
+  };
+  \addlegendentry{Circular global Weyl curvature $\kappa_{\T} = \frac{d}{4}$ (Thm.~\ref{thm:ov-quartet})}
+
+  % Fixed-var Hermite empirical LSI (exact 1.5 at d=3, strict drop for d>=4!)
+  \addplot[red!75!black, very thick, dashdotted, mark=diamond*, mark size=2.8pt] coordinates {
+    (3, 1.5) (4, 1.48083) (5, 1.42035) (6, 1.35703)
+  };
+  \addlegendentry{Fixed-variance Hermite LSI ($\equiv \frac{3}{2}$ at $d=3$; $< \frac{3}{2}$ for $d \ge 4$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Curvature--spectral gap structure for Circular Unitary ($\A_d$) and fixed-variance Hermite ($\mathcal{S}_d$) across $d \in \{3, 4, 5, 6\}$. On $\A_d$, the optimal global LSI constant lies strictly inside $(\frac{d}{4}, \frac{d-1}{2})$ (proved exactly at $d=3$ in Theorem~\ref{thm:phase-transition}(iii)). On $\mathcal{S}_d$, the optimal constant equals the local spectral gap $\frac{3}{2}$ at $d = 3$ and drops strictly below $\frac{3}{2}$ for $d \ge 4$ (proved rationally at $d=4$ in Theorem~\ref{thm:phase-transition}(ii); exploratory points from \url{scripts/adversarial_open_problems.py}, seed \texttt{20261203}).}
+\label{fig:phase-transition}
+\end{figure}
+
+\section{Four-Layer Verification Architecture}\label{sec:verification}
+
+All results are organized into four strictly separated verification layers in the public repository \url{https://github.com/lluiseriksson/finite-free-otto-villani}:
+
+\begin{enumerate}
+\item \textbf{Layer 1 --- Standalone Zero-Mathlib Lean~4.36.0 Formalization} (\url{lean/FiniteFreeOttoVillani.lean}, \url{lean/AuditAxioms.lean}):
+Twenty-five constructive integer-ring reduction lemmas certifying the algebraic completion-of-the-square Otto--Villani chain (strong convexity $\Rightarrow$ HWI $\Rightarrow$ LSI), complete-graph Laplacian identities for $\kappa_{\T} = d/4$, $BC_d$ parallelogram and sharp Cauchy--Schwarz wall-curvature identities for $\kappa_{\Jac}$, Vieta--Sturm--Liouville eigenvalue formulas, the exact $4\lambda_{\min} - 4\kappa_{\Jac} = 2(d-1) + (p-q)^2 > 0$ excess, the $d=3$ cubic curvature reduction, and radial scaling sharpness. Compiled under \texttt{lean -DwarningAsError=true} with pure constructive axioms \texttt{[propext, Quot.sound]} (\texttt{0~sorryAx}, \texttt{0~Classical.choice}, \texttt{0~Lean.ofReduceBool}, \texttt{0~Lean.trustCompiler}; \url{data/lean_axioms_audit.txt}).
+\item \textbf{Layer 2 --- AST-Pure Zero-Float Exact SymPy Verifier} (\url{scripts/verify_finite_free_otto_villani.py}):
+Self-audited by Python's \texttt{ast} module (\texttt{ZERO\_FLOAT\_AST\_CLEAN}: zero float literals, zero \texttt{float()}, zero \texttt{numpy}/\texttt{scipy}/\texttt{mpmath}/\texttt{math}, zero \texttt{.evalf()}). Verifies symbolically: (a) exact Vieta--Sturm--Liouville PDE-to-gradient-flow duality at degree $d = 4$ across all four classical ensembles (using exact rational Weierstrass parameterization $u_j = \tan(\theta_j/2)$ for Circular and Jacobi with symbolic parameters $\alpha, a, b$); (b) exact equilibrium Hessian characteristic polynomials for $\He_3, \He_4$, Circular $C_3$--$C_6$, Laguerre $L_2^{(\alpha)}$ (symbolic $\alpha$), Gegenbauer $P_2^{(a,a)}$ (symbolic $a$), and Legendre $P_3^{(0,0)}$; (c) exact $d = 3$ discriminant identity $\Delta(\phi)^2 = 108\sin^2(3\phi)$; and (d) purely rational Taylor bounds certifying $\exp(\frac{27743731}{229408200}) < \frac{243087455521}{215070187500}$ ($d=4$ fixed-variance Hermite) and $\exp(\frac{1}{32}) < \frac{28561}{27648}$ ($d=3$ Circular Unitary). Digest:
+\begin{center}
+\texttt{\scriptsize master\_sha256: 663013a58657b3483e08bd8a8cc2f0bcaea3b457c92ab32fe84e9306e2875aca}
+\end{center}
+\item \textbf{Layer 3 --- Complete Analytic Proofs:} Sections~\ref{sec:abstract-ov}--\ref{sec:phase} of this manuscript.
+\item \textbf{Layer 4 --- Segregated Exploratory Numerics} (\url{scripts/adversarial_open_problems.py}, seed \texttt{20261203}): Strictly separated from proved claims; probes the empirical infima plotted in Figure~\ref{fig:phase-transition} for Open Problems~\ref{op:circ-const} and~\ref{op:herm-var}.
+\end{enumerate}
+
+\section{Open Problems}\label{sec:open}
+
+\begin{openproblem}[Exact Asymptotic Ratio of the Optimal Circular Unitary LSI Constant]\label{op:circ-const}
+Theorem~\ref{thm:ov-quartet} proves $\kappa_{\mathrm{LSI}}(\T, d) \ge \frac{d}{4}$ and Theorem~\ref{thm:phase-transition}(iii) proves $\kappa_{\mathrm{LSI}}(\T, 3) < 1 = \frac{d-1}{2}$. Our segregated numerical optimization (Figure~\ref{fig:phase-transition}) yields $\kappa_{\mathrm{LSI}}(\T, d) / \frac{d-1}{2} \approx 0.940, 0.922, 0.915, 0.912$ for $d = 3, 4, 5, 6$. What is the exact limiting constant $c_\infty := \lim_{d\to\infty} \frac{\kappa_{\mathrm{LSI}}(\T, d)}{d/2} \in [\frac{1}{2}, 1)$?
+\end{openproblem}
+
+\begin{openproblem}[Exact Optimal Fixed-Variance Hermite LSI Constant for $d \ge 4$]\label{op:herm-var}
+On the centered fixed-variance sphere $\mathcal{S}_d$, Theorem~\ref{thm:phase-transition} establishes $\kappa_{\mathrm{LSI}}^{\mathrm{var}}(3) = \frac{3}{2}$ and $\kappa_{\mathrm{LSI}}^{\mathrm{var}}(4) < \frac{3}{2}$. Does $\kappa_{\mathrm{LSI}}^{\mathrm{var}}(d)$ remain bounded below by $1 = 2\kappa_{\Herm}$ for all $d \ge 4$, and does $\lim_{d\to\infty} \kappa_{\mathrm{LSI}}^{\mathrm{var}}(d) = 1$ (matching the exact Ledoux--Popescu free Log-Sobolev constant for fixed-variance measures against the semicircle law)?
+\end{openproblem}
+
+\begin{openproblem}[Finite Free Otto--Villani Theory for Exceptional Root Systems and $q$-Askey Polynomials]\label{op:exceptional}
+Theorem~\ref{thm:ov-quartet} covers all four infinite classical root systems ($A_{d-1}, \widetilde{A}_{d-1}, B_d/C_d, BC_d$). Can the Vieta--Sturm--Liouville linearization duality and global Weyl-chamber curvature bounds be extended to discrete $q$-orthogonal polynomials (Askey--Wilson and $q$-Hermite) and to exceptional finite Coxeter root systems ($E_6, E_7, E_8, F_4, G_2$) via Dunkl--Heckman--Opdam Laplacians?
+\end{openproblem}
+
+\paragraph{AI Assistance and Verification Scope Disclosure.}
+This manuscript, its Lean~4 formalization, and its exact symbolic verification suite were developed by Lluis Eriksson using Google Antigravity as an interactive mathematical discovery, proof-auditing, and formalization assistant. As detailed in Section~\ref{sec:verification}, Layer~1 (Lean~4.36.0) machine-checks 25 auxiliary integer-ring algebraic, curvature, and spectral reduction lemmas; Layer~2 (SymPy, \texttt{ZERO\_FLOAT\_AST\_CLEAN}) machine-checks exact rational/symbolic instances of Vieta--Sturm--Liouville duality, equilibrium spectra, and rational Taylor witnesses; and Layer~3 (Sections~\ref{sec:abstract-ov}--\ref{sec:phase}) provides the full analytic proofs.
+
+\begin{thebibliography}{12}
+
+\bibitem{BakryEmery1985}
+D.~Bakry and M.~\'Emery,
+\emph{Diffusions hypercontractives},
+in \emph{S\'eminaire de Probabilit\'es XIX}, Lecture Notes in Math.\ \textbf{1123}, Springer (1985), 177--206.
+
+\bibitem{BianeVoiculescu2001}
+P.~Biane and D.~Voiculescu,
+\emph{A free probability analogue of the Wasserstein metric on the trace-state space},
+Geom.\ Funct.\ Anal.\ \textbf{11} (2001), no.~6, 1125--1138.
+
+\bibitem{ChafaiLehec2020}
+D.~Chafa\"i and J.~Lehec,
+\emph{On Poincar\'e and logarithmic Sobolev inequalities for a class of singular Gibbs measures},
+in \emph{Geometric Aspects of Functional Analysis}, Lecture Notes in Math.\ \textbf{2256}, Springer (2020), 219--246.
+
+\bibitem{Eriksson2026FiniteFree}
+L.~Eriksson,
+\emph{Unitary and multiplicative finite free information theory},
+AIRR Preprint ARR-2026-58BTC6TXED819AXF (2026).
+
+\bibitem{GarzaVargasSrivastavaStier2026}
+J.~Garza-Vargas, N.~Srivastava, and Z.~Stier,
+\emph{Finite free information inequalities},
+arXiv:2602.15822 (2026).
+
+\bibitem{LedouxPopescu2009}
+M.~Ledoux and I.~Popescu,
+\emph{Mass transportation proofs of free functional inequalities, and free Poincar\'e inequalities},
+J.\ Funct.\ Anal.\ \textbf{257} (2009), no.~4, 1175--1221.
+
+\bibitem{Marcus2021}
+A.~W.~Marcus,
+\emph{Polynomial convolutions and (finite) free probability},
+Preprint (2021).
+
+\bibitem{MarcusSpielmanSrivastava2022}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Finite free convolutions of polynomials},
+Probab.\ Theory Related Fields \textbf{182} (2022), 807--848.
+
+\bibitem{OttoVillani2000}
+F.~Otto and C.~Villani,
+\emph{Generalization of an inequality by Talagrand and links with the logarithmic Sobolev inequality},
+J.\ Funct.\ Anal.\ \textbf{173} (2000), no.~2, 361--400.
+
+\bibitem{Villani2009}
+C.~Villani,
+\emph{Optimal Transport: Old and New},
+Grundlehren der mathematischen Wissenschaften \textbf{338}, Springer (2009).
+
+\end{thebibliography}
+
+\end{document}

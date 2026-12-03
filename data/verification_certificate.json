@@ -1,0 +1,95 @@
+{
+  "paper": "Finite Free Otto-Villani Theory: Exact Transport-Entropy, Log-Sobolev, HWI, and Vieta-Sturm-Liouville Spectral Curvature Inequalities Across Classical Weyl Chambers",
+  "ast_audit": {
+    "status": "ZERO_FLOAT_AST_CLEAN",
+    "violations": 0,
+    "script_sha256": "91e79d2d62054ac776e2e34c86a20c4f58eac1820ccd5cf71d3d84e632081089"
+  },
+  "vieta_sturm_liouville_duality": {
+    "degree_tested": 4,
+    "hermite_exact_zero": true,
+    "circular_weierstrass_exact_zero": true,
+    "laguerre_symbolic_alpha_exact_zero": true,
+    "jacobi_symbolic_ab_weierstrass_exact_zero": true
+  },
+  "exact_equilibrium_spectra": {
+    "hermite_exact_spectra": {
+      "He_3": [
+        "1/2",
+        "2/2",
+        "3/2"
+      ],
+      "He_4": [
+        "1/2",
+        "2/2",
+        "3/2",
+        "4/2"
+      ]
+    },
+    "circular_exact_spectra": {
+      "C_3": [
+        "0",
+        "1",
+        "1"
+      ],
+      "C_4": [
+        "0",
+        "3/2",
+        "2",
+        "3/2"
+      ],
+      "C_5": [
+        "0",
+        "2",
+        "3",
+        "3",
+        "2"
+      ],
+      "C_6": [
+        "0",
+        "5/2",
+        "4",
+        "9/2",
+        "4",
+        "5/2"
+      ]
+    },
+    "laguerre_d2_symbolic_alpha_spectrum": [
+      "2",
+      "4"
+    ],
+    "jacobi_d2_symbolic_gegenbauer_spectrum": [
+      "a + 2",
+      "2*a + 3"
+    ],
+    "legendre_d3_exact_spectrum": [
+      "3",
+      "5",
+      "6"
+    ]
+  },
+  "phase_transitions_and_gaps": {
+    "hermite_d3_fixed_var_curvature": "3/2 (exact = 3*gamma)",
+    "hermite_d4_fixed_var_witness": {
+      "unscaled_roots": [
+        -9,
+        -2,
+        3,
+        8
+      ],
+      "scale_sq": "6/79",
+      "disc_ratio": "243087455521/215070187500",
+      "exp_arg_2_3_grad_sq": "27743731/229408200",
+      "rational_exp_upper_bound_lt_disc_ratio": true,
+      "proves": "kappa_LSI_fixed_var(He_4) < 3/2 strictly"
+    },
+    "circular_d3_gap_witness": {
+      "weierstrass_u": "3/2",
+      "phi_T": "1/32",
+      "disc_ratio": "28561/27648",
+      "rational_exp_upper_bound_lt_disc_ratio": true,
+      "proves": "kappa_LSI(T, d=3) < (d-1)/2 = 1 strictly"
+    }
+  },
+  "master_sha256": "663013a58657b3483e08bd8a8cc2f0bcaea3b457c92ab32fe84e9306e2875aca"
+}
