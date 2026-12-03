@@ -19,9 +19,9 @@ import FiniteFreeOttoVillani
 #print axioms FiniteFreeOttoVillani.jacobi_sl_eigenvalue_diff
 #print axioms FiniteFreeOttoVillani.jacobi_spectral_gap_gt_curvature
 #print axioms FiniteFreeOttoVillani.jacobi_gap_strictly_larger
-#print axioms FiniteFreeOttoVillani.laguerre_exact_factor_two
+#print axioms FiniteFreeOttoVillani.outlier_cluster_s2_cancellation
 #print axioms FiniteFreeOttoVillani.hermite_d3_centered_e2
-#print axioms FiniteFreeOttoVillani.hermite_d3_fixed_var_curvature_exact
-#print axioms FiniteFreeOttoVillani.hermite_relative_fisher_identity
+#print axioms FiniteFreeOttoVillani.outlier_gershgorin_separation
+#print axioms FiniteFreeOttoVillani.outlier_denominator_lower_bound
 #print axioms FiniteFreeOttoVillani.scaling_sharpness_identity
-#print axioms FiniteFreeOttoVillani.equilibrium_second_moments
+#print axioms FiniteFreeOttoVillani.fixed_var_all_d_ge_14_poly_pos

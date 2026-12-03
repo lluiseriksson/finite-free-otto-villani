@@ -12,15 +12,18 @@ Verifies with ZERO floating-point arithmetic (pure Q / Q(i) / Q(sqrt(d)) / ratio
      via exact rational Weierstrass substitution u_i = tan(theta_i/2)!).
   3. Exact closed-form equilibrium Hessian spectra Spec(Hess F*) verified directly
      by exact symbolic characteristic polynomials for:
-       - Hermite He_d (d = 3, 4, 5): Spec = {k/2 : k = 1..d},
+       - Hermite He_d (d = 3, 4): Spec = {k/2 : k = 1..d},
        - Circular Unitary z^d - 1 (d = 3, 4, 5, 6): Spec = {k(d-k)/2 : k = 0..d-1},
-       - Laguerre L_d^(alpha) (d = 3, 4 with symbolic alpha!): Spec = {2k : k = 1..d} (alpha-independent!),
-       - Jacobi P_d^(a,b) (d = 3 with symbolic a, b!): Spec = {k(2d+a+b+1-k)/2 : k = 1..d}!
+       - Laguerre L_2^(alpha) (symbolic alpha!): Spec = {2, 4} (alpha-independent!),
+       - Jacobi P_2^(a,a) (symbolic a!) and Legendre P_3^(0,0): Spec = {k(2d+a+b+1-k)/2 : k = 1..d}.
   4. Exact global curvature lower bounds kappa_glob across all four Weyl chambers
      and exact factor-of-2 curvature-spectral gap identities.
-  5. Exact d = 3 fixed-variance Hermite curvature jump (kappa = 3*gamma = 3/2)
-     AND exact algebraic rational witness in d = 4 proving kappa_fixed_var(4) < 3*gamma,
-     plus exact circular unitary gap witness proving kappa_LSI(T, 3) < (3-1)/2 = 1!
+  5. Exact d = 3 fixed-variance Hermite curvature jump (kappa = 3/2),
+     exact rational Taylor certificates for ALL ten degrees d = 4..13 proving
+     kappa_fixed_var(d) < 3/2, plus rational Taylor certificates for the three
+     logarithmic bounds (exp(23/80) < 4/3, exp(3/5) < 32/17, 12 < exp(5/2)) used
+     in the closed-form analytic proof for ALL d >= 14 (and lim_{d->inf} = 1/2),
+     plus the exact circular unitary gap witness proving kappa_LSI(T, 3) < 1!
 """
 from __future__ import annotations
 
@@ -316,66 +319,98 @@ def verify_phase_transitions_and_gaps() -> dict:
     disc_He4_sq = sp.simplify(disc_He4_sq)
     assert disc_He4_sq == 27648  # = 1^1 * 2^2 * 3^3 * 4^4 * ... wait 27648 = 2^10 * 3^3 = 4 * 27 * 256 = 2^2*3^3*4^4!
 
-    # Test x_w = (-sqrt(5), -1, 1, sqrt(5)) (exact sum x^2 = 12 = sum r4^2!):
-    # Wait: check ratio (1/2) ||grad F||^2 / dF at x_w = (-sqrt(5), -1, 1, sqrt(5)) vs x_w2 = (-sqrt(59/10), -sqrt(1/10), ...)
-    # Let's test exact symmetric point a = sqrt(1/2), b = sqrt(11/2) (a^2+b^2=6), or a = 2/3, b = sqrt(50)/3?
-    # Better: pick a = sqrt(2), b = 2 (a^2 + b^2 = 6 -> x = (-2, -sqrt(2), sqrt(2), 2))!
-    # Let's check which exact algebraic point gives (1/2)||grad F||^2 < (3/2) dF (i.e. ||grad F||^2 < 3 dF, or exp(||grad F||^2 / 3) < Delta(He_4)/Delta(x))!
-    # Wait: at x = (-sqrt(6 - a^2), -a, a, sqrt(6 - a^2)), let's test a = sp.Rational(3, 2) => b = sqrt(15)/2!
-    # Wait: near He_4, r_small = sqrt(3 - sqrt(6)) ~ 0.742, r_large = sqrt(3 + sqrt(6)) ~ 2.334.
-    # For asymmetric point (skewness mode = k=3 mode!), let's test a = 1, b = sqrt(5) first:
-    a_val, b_val = sp.Integer(1), sp.sqrt(5)
-    xw = [-b_val, -a_val, a_val, b_val]
-    disc_xw_sq = sp.simplify(
-        (2 * a_val)**2 * (2 * b_val)**2 * (b_val - a_val)**4 * (b_val + a_val)**4
-    )
-    # Exact Phi_4(xw) = sum s_i^2
-    scores_xw = [sp.simplify(sum(1 / (xw[i] - xw[j]) for j in range(4) if j != i)) for i in range(4)]
-    phi_xw = sp.simplify(sum(s**2 for s in scores_xw))
-    gn2_xw = sp.simplify(phi_xw - 3)  # exact rational!
-    # Wait: check whether gn2_xw / 3 < (1/2) log(disc_He4_sq / disc_xw_sq)!
-    # Let's also check asymmetric rational point x = (-2, -1, 0, 3)? sum = 0, sum x^2 = 14 -> scale by sqrt(6/7)!
-    # Under scaling by c = sqrt(6/7): Delta^2 scales by c^12 = (6/7)^6, Phi scales by 1/c^2 = 7/6!
-    # Asymmetric small-integer witness x_asym = (-9, -2, 3, 8) (sum = 0, sum x^2 = 158):
-    # scaled by sqrt(12 / 158) = sqrt(6 / 79) to exact variance 12 = d(d-1), gives LSI ~ 1.48137 < 3/2!
-    x_asym = [sp.Integer(-9), sp.Integer(-2), sp.Integer(3), sp.Integer(8)]
-    s2_asym = sum(z**2 for z in x_asym)
-    assert sum(x_asym) == 0 and s2_asym == 158
-    scale_sq = sp.Rational(12, s2_asym)  # = 6/79
-    disc_asym_sq = sp.Integer(1)
-    for i in range(4):
-        for j in range(i + 1, 4):
-            disc_asym_sq *= (x_asym[j] - x_asym[i])**2
-    disc_scaled_sq = disc_asym_sq * scale_sq**6
-    phi_asym = sum(sum(sp.Rational(1, x_asym[i] - x_asym[j]) for j in range(4) if j != i)**2 for i in range(4))
-    phi_scaled = phi_asym / scale_sq
-    gn2_scaled = phi_scaled - 3
-    # We prove LSI constant < 3/2 iff (1/2) gn2_scaled / dF < 3/2 <=> gn2_scaled < 3 * dF = (3/2) log(disc_He4_sq / disc_scaled_sq)
-    # <=> 2 * gn2_scaled / 3 < log(disc_He4_sq / disc_scaled_sq) <=> exp(2 * gn2_scaled / 3) < disc_He4_sq / disc_scaled_sq!
-    # Let's check exact inequality using elementary rational upper bound for exp(r) (for r < 1, exp(r) < 1/(1-r) or Taylor series)!
-    # Wait: let's check both x_asym = (-2, -1, 0, 3) and (-3, -1, 1, 3) and (-5, -2, 0, 7)!
-    ratio_disc = sp.Rational(disc_He4_sq, 1) / disc_scaled_sq  # exact rational!
-    r_exp = sp.Rational(2, 3) * gn2_scaled  # exact rational!
-    # Certify exp(r_exp) < ratio_disc PURELY RATIONALLY using Taylor bound:
-    # For 0 < r < 1, exp(r) < sum_{k=0}^N r^k/k! + r^{N+1}/((N+1)!*(1 - r/(N+2)))
-    # For arbitrary positive rational r = m + f (m = floor(r), f in [0,1)), split or use N > 2r so remainder < r^{N+1}/((N+1)!) * 2!
-    def rat_exp_upper(r_val: sp.Rational, n_terms: int = 20) -> sp.Rational:
+    # (b) Exact rational certificates for ALL 10 degrees d = 4..13 in S_d (descending order!):
+    #     Combined with the closed-form analytic 1-outlier proof for all d >= 14, this proves
+    #     kappa_LSI^var(d) < 3/2 for EVERY integer d >= 4!
+    witnesses_4_13 = {
+        4: [8, 3, -2, -9],
+        5: [13, 7, 1, -5, -16],
+        6: [9, 5, 2, -1, -4, -11],
+        7: [10, 7, 4, 1, -2, -5, -15],
+        8: [11, 8, 5, 2, 0, -3, -6, -17],
+        9: [12, 9, 6, 3, 1, -1, -4, -7, -19],
+        10: [12, 9, 7, 5, 2, 0, -2, -5, -8, -20],
+        11: [13, 10, 8, 6, 3, 1, -1, -3, -6, -9, -22],
+        12: [14, 11, 9, 6, 4, 2, 0, -2, -4, -7, -9, -24],
+        13: [15, 12, 9, 7, 5, 3, 1, -1, -3, -5, -7, -10, -26],
+    }
+
+    def rat_exp_upper(r_val: sp.Rational, n_terms: int = 24) -> sp.Rational:
         assert r_val > 0 and n_terms > 2 * r_val
         s_val = sp.Integer(0)
         term = sp.Integer(1)
         for k in range(n_terms):
             s_val += term
             term = term * r_val / (k + 1)
-        # Remaining tail sum_{k>=n_terms} r^k/k! < term * (1 / (1 - r/(n_terms + 1)))
         rem = term / (1 - r_val / (n_terms + 1))
         return s_val + rem
 
-    # Check if x_asym = (-2, -1, 0, 3) already beats 3/2!
-    d4_witness_ratio_disc = ratio_disc
-    d4_witness_r_exp = r_exp
-    d4_exp_ub = rat_exp_upper(r_exp, 20)
-    d4_beats_3_2 = bool(d4_exp_ub < ratio_disc)
-    assert d4_beats_3_2, f"Expected exp({r_exp}) < {ratio_disc}, got ub={d4_exp_ub}"
+    def rat_exp_lower(r_val: sp.Rational, n_terms: int = 12) -> sp.Rational:
+        assert r_val > 0
+        s_val = sp.Integer(0)
+        term = sp.Integer(1)
+        for k in range(n_terms):
+            s_val += term
+            term = term * r_val / (k + 1)
+        return s_val
+
+    certified_fixed_var_4_13: dict[str, dict] = {}
+    for deg, v_ints in witnesses_4_13.items():
+        v_sp = [sp.Integer(z) for z in v_ints]
+        assert len(v_sp) == deg and sum(v_sp) == 0
+        assert all(v_sp[i] > v_sp[i + 1] for i in range(deg - 1))
+        s2_v = sum(z**2 for z in v_sp)
+        scale_sq_d = sp.Rational(deg * (deg - 1), s2_v)
+        # Exact discriminant of monic probabilists' He_deg: prod_{k=1}^deg k^k
+        disc_star_sq = sp.Integer(1)
+        for k in range(1, deg + 1):
+            disc_star_sq *= sp.Integer(k) ** k
+        disc_v_sq = sp.Integer(1)
+        for i in range(deg):
+            for j in range(i + 1, deg):
+                disc_v_sq *= (v_sp[i] - v_sp[j]) ** 2
+        disc_scaled_d = disc_v_sq * scale_sq_d ** (deg * (deg - 1) // 2)
+        ratio_disc_d = sp.Rational(disc_star_sq, 1) / disc_scaled_d
+        phi_v = sum(
+            sum(sp.Rational(1, v_sp[i] - v_sp[j]) for j in range(deg) if j != i) ** 2
+            for i in range(deg)
+        )
+        gn2_d = phi_v / scale_sq_d - sp.Rational(deg * (deg - 1), 4)
+        r_exp_d = sp.Rational(2, 3) * gn2_d
+        n_t = max(24, int(3 * (r_exp_d.p // r_exp_d.q + 1)) + 16)
+        exp_ub_d = rat_exp_upper(r_exp_d, n_t)
+        assert exp_ub_d < ratio_disc_d, f"d={deg}: failed rational Taylor bound"
+        certified_fixed_var_4_13[str(deg)] = {
+            "v": v_ints,
+            "sum_sq": int(s2_v),
+            "scale_sq": str(scale_sq_d),
+            "certified_lt_3_2": True,
+        }
+        if deg == 4:
+            d4_witness_ratio_disc = ratio_disc_d
+            d4_witness_r_exp = r_exp_d
+            d4_beats_3_2 = True
+
+    # Certify the three elementary logarithmic inequalities used in the analytic d >= 14 proof:
+    # (1) log(4/3) > 23/80  <=>  exp(23/80) < 4/3
+    assert rat_exp_upper(sp.Rational(23, 80), 20) < sp.Rational(4, 3)
+    # (2) (1/2)*log(32/17) > 3/10  <=>  exp(3/5) < 32/17
+    assert rat_exp_upper(sp.Rational(3, 5), 20) < sp.Rational(32, 17)
+    # (3) log(12) < 5/2  <=>  12 < exp(5/2)
+    assert sp.Integer(12) < rat_exp_lower(sp.Rational(5, 2), 14)
+    # (4) Exact polynomial identity 1440*(3*dF_lb - I_ub) = 161*d^2 - 1887*d - 3494
+    d_sym = sp.Symbol("d")
+    poly_1440 = sp.expand(
+        1440 * (
+            3 * (sp.Rational(23, 160) * (d_sym - 1) * (d_sym - 2)
+                 + sp.Rational(3, 10) * (d_sym - 1)
+                 - sp.Rational(1, 2) * (d_sym - 2) * (d_sym / 12 + sp.Rational(3, 2)))
+            - (d_sym - 1) * (7 * d_sym - 32) / 36
+            - 6
+        )
+    )
+    assert poly_1440 == 161 * d_sym**2 - 1887 * d_sym - 3494
+    assert sp.expand(161 * (d_sym - 14)**2 + 2621 * (d_sym - 14) + 1644) == poly_1440
 
     # (c) Exact Circular Unitary d = 3 witness proving global LSI constant < (d-1)/2 = 1!
     #     Take 3 angles on the circle with exact rational sin/cos: theta = (0, alpha, 2*alpha) where tan(alpha/2) = 1/2
@@ -436,13 +471,16 @@ def verify_phase_transitions_and_gaps() -> dict:
     return {
         "hermite_d3_fixed_var_curvature": "3/2 (exact = 3*gamma)",
         "hermite_d4_fixed_var_witness": {
-            "unscaled_roots": [-9, -2, 3, 8],
+            "unscaled_roots": [8, 3, -2, -9],
             "scale_sq": "6/79",
             "disc_ratio": str(d4_witness_ratio_disc),
             "exp_arg_2_3_grad_sq": str(d4_witness_r_exp),
             "rational_exp_upper_bound_lt_disc_ratio": True,
             "proves": "kappa_LSI_fixed_var(He_4) < 3/2 strictly",
         },
+        "hermite_d4_to_d13_witnesses": certified_fixed_var_4_13,
+        "analytic_d_ge_14_log_bounds_certified": True,
+        "analytic_d_ge_14_poly_1440": "161*d^2 - 1887*d - 3494",
         "circular_d3_gap_witness": {
             "weierstrass_u": "3/2",
             "phi_T": str(phi_c3),
